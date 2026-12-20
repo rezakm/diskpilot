@@ -86,7 +86,7 @@ public partial class AnalyzePage : UserControl
     async void Scan_Click(object sender, RoutedEventArgs e)
     {
         string target = _customRoot ?? (DriveBox.SelectedItem as DriveCard)?.Root;
-        if (_scanner != null || target == null) return;
+        if (!ScanBtn.IsEnabled || target == null) return;
 
         var scanner = _scanner = new FastScanner { RecentDays = int.Parse((string)((ComboBoxItem)DaysBox.SelectedItem)!.Tag!) };
         ScanBtn.IsEnabled = false;
@@ -104,11 +104,11 @@ public partial class AnalyzePage : UserControl
         _timer.Stop();
         _watch.Stop();
         _scanner = null;
-        ScanBtn.IsEnabled = true;
         CancelBtn.IsVisible = false;
 
         if (root == null || scanner.Cancel)
         {
+            ScanBtn.IsEnabled = true;
             StatusText.Text = L.T("اسکن لغو شد.");
             EmptyText.Text = L.T("یک درایو انتخاب کنید و «شروع اسکن» را بزنید.");
             if (error != null) await Dialogs.Warn(L.T("اسکن ناموفق بود:\n") + error);
@@ -118,9 +118,8 @@ public partial class AnalyzePage : UserControl
         _root = _current = root;
         _bigFiles = scanner.BigFiles.OrderByDescending(f => f.Size).ToList();
 
-        // earlier scans of this folder become the comparison baselines; then this scan is remembered too
+        // earlier scans of this folder become the comparison baselines
         var snaps = Snapshots.List(root.FullPath);
-        try { await Task.Run(() => Snapshots.Save(root)); } catch { }
         _fillingBase = true;
         BaseBox.ItemsSource = snaps;
         BaseBox.SelectedIndex = snaps.Count > 0 ? 0 : -1;
@@ -129,6 +128,10 @@ public partial class AnalyzePage : UserControl
         StatusText.Text = scanner.FilesSeen.ToString("N0") + L.T(" فایل") + Sep + scanner.DirsSeen.ToString("N0") + L.T(" پوشه") + Sep
                         + Util.Size(root.Size) + Sep + _watch.Elapsed.TotalSeconds.ToString("0.0") + L.T(" ثانیه");
         Render();
+
+        // remember this scan for the next comparison; a new scan may start once that is done
+        try { await Task.Run(() => Snapshots.Save(root)); } catch { }
+        ScanBtn.IsEnabled = true;
     }
 
     void Cancel_Click(object sender, RoutedEventArgs e)

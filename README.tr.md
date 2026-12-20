@@ -30,9 +30,7 @@ Dosyayı istediğiniz klasörde veya bir USB bellekte tutabilirsiniz. Kaldırmak
 
 Normal bir kurulum isterseniz `DiskPilot-Setup.exe` dosyasını kullanın. Programı yönetici izni gerektirmeden geçerli kullanıcı için kurar, Başlat menüsü ve masaüstü kısayollarıyla birlikte bir kaldırma programı ekler.
 
-## Linux (Ubuntu ve diğer masaüstleri), beta
-
-> Linux sürümü yenidir ve hâlâ beta aşamasındadır. Ubuntu 24.04 üzerinde denendi, ancak henüz pek çok masaüstünde denenmedi. *Pre-release* olarak işaretlenmiş sürümü seçin ve lütfen [sorunları bildirin](https://github.com/rezakm/diskpilot/issues).
+## Linux (Ubuntu ve diğer masaüstleri)
 
 Linux sürümü aynı sayfalara ve dillere sahiptir; Ubuntu Desktop ile GNOME, KDE veya başka bir masaüstü kullanan diğer 64 bit Intel/AMD dağıtımları için hazırlanmıştır. .NET programın içindedir, başka bir şey kurmanız gerekmez.
 

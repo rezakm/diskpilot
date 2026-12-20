@@ -30,9 +30,7 @@ You can keep it in any folder or on a USB stick. To remove it, delete the file (
 
 If you prefer a normal installation, use `DiskPilot-Setup.exe`. It installs for the current user without administrator rights, and adds Start menu and desktop shortcuts and an uninstaller.
 
-## Linux (Ubuntu and other desktops), beta
-
-> The Linux edition is new and still a beta. It has been tested on Ubuntu 24.04, but not yet on many desktops. Look for the release marked *Pre-release*, and please [report problems](https://github.com/rezakm/diskpilot/issues).
+## Linux (Ubuntu and other desktops)
 
 The Linux edition has the same pages and languages, made for Ubuntu Desktop and other 64-bit Intel/AMD distributions with GNOME, KDE or another desktop. .NET is included, so there is nothing else to install.
 

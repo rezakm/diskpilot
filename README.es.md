@@ -30,9 +30,7 @@ Puedes guardarlo en cualquier carpeta o en una memoria USB. Para quitarlo, borra
 
 Si prefieres una instalación normal, usa `DiskPilot-Setup.exe`. Instala el programa para el usuario actual sin permisos de administrador y añade accesos directos en el menú Inicio y el escritorio, además de un desinstalador.
 
-## Linux (Ubuntu y otros escritorios), beta
-
-> La edición para Linux es nueva y todavía es una beta. Se ha probado en Ubuntu 24.04, pero aún no en muchos escritorios. Busca la versión marcada como *Pre-release* e [informa de los problemas](https://github.com/rezakm/diskpilot/issues), por favor.
+## Linux (Ubuntu y otros escritorios)
 
 La edición para Linux tiene las mismas páginas e idiomas y está pensada para Ubuntu Desktop y otras distribuciones Intel/AMD de 64 bits con GNOME, KDE u otro escritorio. Incluye .NET, así que no hay que instalar nada más.
 
