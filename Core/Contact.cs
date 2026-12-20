@@ -9,6 +9,9 @@ namespace DiskPilot.Core;
 public static class Contact
 {
     public const string Author = "Reza Kane";
+    public const string RepoUrl = "https://github.com/" + Updates.Repo;
+    public const string License = "GNU GPL v3.0";
+    public const string LicenseUrl = RepoUrl + "/blob/main/LICENSE";
 
     static string Address()
     {

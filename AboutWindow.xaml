@@ -20,10 +20,43 @@
                        Text="{l:T 'ابزار قابل‌حمل برای تحلیل فضای دیسک، پاک‌سازی فایل‌های زائد، انتقال کش‌ها به درایو دیگر و افزایش کارایی ویندوز.'}"/>
 
             <Border Style="{StaticResource Card}" Padding="14" Margin="0,20,0,0" CornerRadius="12">
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <TextBlock Text="{l:T 'طراحی و ساخت:'}" Style="{StaticResource Sub}" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="AuthorText" FontWeight="SemiBold" FontSize="14.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
-                </StackPanel>
+                <Grid HorizontalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" MaxWidth="190"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="{l:T 'طراحی و ساخت:'}" Style="{StaticResource Sub}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="AuthorText" Grid.Column="1" FontWeight="SemiBold" FontSize="14.5" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="1" Text="{l:T 'گیت‌هاب:'}" Style="{StaticResource Sub}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                    <!-- left-to-right, so the logo is not mirrored in right-to-left languages -->
+                    <Button x:Name="RepoButton" Grid.Row="1" Grid.Column="1" Margin="10,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                            Cursor="Hand" Click="Repo_Click" AutomationProperties.Name="GitHub">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Viewbox Width="22" Height="22" FlowDirection="LeftToRight">
+                                    <Grid Background="Transparent">
+                                        <Path x:Name="mark" Fill="{DynamicResource TextBrush}"
+                                              Data="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59 .4 .07 .55 -.17 .55 -.38 0 -.19 -.01 -.82 -.01 -1.49 -2.01 .37 -2.53 -.49 -2.69 -.94 -.09 -.23 -.48 -.94 -.82 -1.13 -.28 -.15 -.68 -.52 -.01 -.53 .63 -.01 1.08 .58 1.23 .82 .72 1.21 1.87 .87 2.33 .66 .07 -.52 .28 -.87 .51 -1.07 -1.78 -.2 -3.64 -.89 -3.64 -3.95 0 -.87 .31 -1.59 .82 -2.15 -.08 -.2 -.36 -1.02 .08 -2.12 0 0 .67 -.21 2.2 .82 .64 -.18 1.32 -.27 2 -.27 .68 0 1.36 .09 2 .27 1.53 -1.04 2.2 -.82 2.2 -.82 .44 1.1 .16 1.92 .08 2.12 .51 .56 .82 1.27 .82 2.15 0 3.07 -1.87 3.75 -3.65 3.95 .29 .25 .54 .73 .54 1.48 0 1.07 -.01 1.93 -.01 2.2 0 .21 .15 .46 .55 .38A8.013 8.013 0 0 0 16 8c0 -4.42 -3.58 -8 -8 -8z"/>
+                                    </Grid>
+                                </Viewbox>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="mark" Property="Fill" Value="{DynamicResource AccentBrush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <TextBlock Grid.Row="2" Text="{l:T 'مجوز:'}" Style="{StaticResource Sub}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Margin="10,8,0,0" VerticalAlignment="Center">
+                        <Hyperlink x:Name="LicenseLink" Foreground="{DynamicResource AccentBrush}" Click="License_Click"><Run x:Name="LicenseText"/></Hyperlink>
+                    </TextBlock>
+                </Grid>
             </Border>
 
             <Button Style="{StaticResource BtnPrimary}" Margin="0,16,0,0" Padding="16,11" Click="Feedback_Click">

@@ -389,6 +389,8 @@ public static class Strings
         { "باز کردن صفحهٔ دانلود", "Open the download page" },
         { "شما آخرین نسخه را دارید.", "You have the latest version." },
         { "همهٔ سوابق گزارش عملیات پاک شود؟", "Delete all operation log records?" },
+        { "گیت‌هاب:", "GitHub:" },
+        { "مجوز:", "License:" },
     };
 
     public static readonly Dictionary<string, string> Es = new Dictionary<string, string>
@@ -774,6 +776,8 @@ public static class Strings
         { "باز کردن صفحهٔ دانلود", "Abrir la página de descarga" },
         { "شما آخرین نسخه را دارید.", "Tienes la última versión." },
         { "همهٔ سوابق گزارش عملیات پاک شود؟", "¿Borrar todos los registros de operaciones?" },
+        { "گیت‌هاب:", "GitHub:" },
+        { "مجوز:", "Licencia:" },
     };
 
     public static readonly Dictionary<string, string> Tr = new Dictionary<string, string>
@@ -1159,6 +1163,8 @@ public static class Strings
         { "باز کردن صفحهٔ دانلود", "İndirme sayfasını aç" },
         { "شما آخرین نسخه را دارید.", "En son sürümü kullanıyorsunuz." },
         { "همهٔ سوابق گزارش عملیات پاک شود؟", "Tüm işlem günlüğü kayıtları silinsin mi?" },
+        { "گیت‌هاب:", "GitHub:" },
+        { "مجوز:", "Lisans:" },
     };
 
 }

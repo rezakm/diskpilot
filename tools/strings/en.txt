@@ -379,3 +379,5 @@ A new version is available:␣
 Open the download page
 You have the latest version.
 Delete all operation log records?
+GitHub:
+License:

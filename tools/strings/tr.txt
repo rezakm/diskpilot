@@ -379,3 +379,5 @@ Yeni sürüm mevcut:␣
 İndirme sayfasını aç
 En son sürümü kullanıyorsunuz.
 Tüm işlem günlüğü kayıtları silinsin mi?
+GitHub:
+Lisans:

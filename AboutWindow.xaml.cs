@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 using DiskPilot.Core;
@@ -12,6 +13,17 @@ public partial class AboutWindow : Window
         InitializeComponent();
         VersionText.Text = L.T("نسخهٔ ") + Contact.Version;
         AuthorText.Text = Contact.Author;
+        RepoButton.ToolTip = Contact.RepoUrl;
+        LicenseText.Text = Contact.License;
+        LicenseLink.ToolTip = Contact.LicenseUrl;
+    }
+
+    void Repo_Click(object sender, RoutedEventArgs e) => Open(Contact.RepoUrl);
+    void License_Click(object sender, RoutedEventArgs e) => Open(Contact.LicenseUrl);
+
+    static void Open(string url)
+    {
+        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { /* no browser is registered */ }
     }
 
     void Feedback_Click(object sender, RoutedEventArgs e)

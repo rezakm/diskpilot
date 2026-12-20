@@ -379,3 +379,5 @@ Hay una versión nueva disponible:␣
 Abrir la página de descarga
 Tienes la última versión.
 ¿Borrar todos los registros de operaciones?
+GitHub:
+Licencia:
