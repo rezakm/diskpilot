@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <b>فارسی</b>
+  <a href="README.md">English</a> · <b>فارسی</b> · <a href="README.es.md">Español</a> · <a href="README.tr.md">Türkçe</a>
 </p>
 
 ---
