@@ -19,7 +19,7 @@
 
 DiskPilot es un único archivo `.exe` de menos de 1 MB.
 
-1. Descarga `DiskPilot.exe` desde la [página de Releases](https://github.com/rezakm/diskpoilot/releases).
+1. Descarga `DiskPilot.exe` desde la [página de Releases](https://github.com/rezakm/diskpilot/releases).
 2. Haz doble clic en él.
 
 Puedes guardarlo en cualquier carpeta o en una memoria USB. Para quitarlo, borra el archivo (consulta [Qué guarda en tu equipo](#qué-guarda-en-tu-equipo)).
@@ -93,8 +93,8 @@ Estos archivos no se reducen al borrar los datos que contienen. Ejecuta DiskPilo
 Necesitas Windows y el [SDK de .NET](https://dotnet.microsoft.com/download) 6 o posterior.
 
 ```powershell
-git clone https://github.com/rezakm/diskpoilot.git
-cd diskpoilot
+git clone https://github.com/rezakm/diskpilot.git
+cd diskpilot
 powershell -ExecutionPolicy Bypass -File .\tools\build.ps1
 ```
 
@@ -118,7 +118,7 @@ Para incluir una traducción dentro de la aplicación, añádela a `tools/string
 
 ## Contribuir
 
-Los informes de errores, las ideas y las traducciones son bienvenidos en [Issues](https://github.com/rezakm/diskpoilot/issues). Las contribuciones se aceptan bajo la licencia indicada a continuación.
+Los informes de errores, las ideas y las traducciones son bienvenidos en [Issues](https://github.com/rezakm/diskpilot/issues). Las contribuciones se aceptan bajo la licencia indicada a continuación.
 
 ## Licencia
 

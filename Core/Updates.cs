@@ -17,7 +17,7 @@ public sealed class UpdateInfo
 public static class Updates
 {
     /// <summary>GitHub repository that publishes releases, as "owner/name". When empty, the update check is off.</summary>
-    public const string Repo = "rezakm/diskpoilot";
+    public const string Repo = "rezakm/diskpilot";
 
     public static UpdateInfo Check()
     {

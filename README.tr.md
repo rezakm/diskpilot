@@ -19,7 +19,7 @@
 
 DiskPilot, 1 MB'tan küçük tek bir `.exe` dosyasıdır.
 
-1. `DiskPilot.exe` dosyasını [Releases sayfasından](https://github.com/rezakm/diskpoilot/releases) indirin.
+1. `DiskPilot.exe` dosyasını [Releases sayfasından](https://github.com/rezakm/diskpilot/releases) indirin.
 2. Dosyaya çift tıklayın.
 
 Dosyayı istediğiniz klasörde veya bir USB bellekte tutabilirsiniz. Kaldırmak için dosyayı silin ([Bilgisayarınızda neleri saklar](#bilgisayarınızda-neleri-saklar) bölümüne bakın).
@@ -93,8 +93,8 @@ Bu dosyalar, içlerindeki verileri sildiğinizde küçülmez. DiskPilot'u yönet
 Windows ve [.NET SDK](https://dotnet.microsoft.com/download) 6 veya üzeri gerekir.
 
 ```powershell
-git clone https://github.com/rezakm/diskpoilot.git
-cd diskpoilot
+git clone https://github.com/rezakm/diskpilot.git
+cd diskpilot
 powershell -ExecutionPolicy Bypass -File .\tools\build.ps1
 ```
 
@@ -118,7 +118,7 @@ Bir çeviriyi uygulamanın içine eklemek için dosyayı `fa.txt` ile aynı sat�
 
 ## Katkıda bulunma
 
-Hata bildirimlerinizi, fikirlerinizi ve çevirilerinizi [Issues](https://github.com/rezakm/diskpoilot/issues) sayfasında bekliyoruz. Katkılar aşağıdaki lisansla kabul edilir.
+Hata bildirimlerinizi, fikirlerinizi ve çevirilerinizi [Issues](https://github.com/rezakm/diskpilot/issues) sayfasında bekliyoruz. Katkılar aşağıdaki lisansla kabul edilir.
 
 ## Lisans
 

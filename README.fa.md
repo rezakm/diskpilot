@@ -21,7 +21,7 @@
 
 <p>DiskPilot فقط یک فایل <code>exe</code> با حجم کمتر از ۱ مگابایت است.</p>
 
-1. فایل `DiskPilot.exe` را از [صفحهٔ Releases](https://github.com/rezakm/diskpoilot/releases) دانلود کنید.
+1. فایل `DiskPilot.exe` را از [صفحهٔ Releases](https://github.com/rezakm/diskpilot/releases) دانلود کنید.
 2. روی آن دوبار کلیک کنید.
 
 می‌توانید آن را در هر پوشه‌ای یا روی فلش USB نگه دارید. برای حذف برنامه، همان فایل را پاک کنید (بخش «چه چیزی روی کامپیوتر ذخیره می‌شود» را ببینید).
@@ -97,8 +97,8 @@
 </div>
 
 ```powershell
-git clone https://github.com/rezakm/diskpoilot.git
-cd diskpoilot
+git clone https://github.com/rezakm/diskpilot.git
+cd diskpilot
 powershell -ExecutionPolicy Bypass -File .\tools\build.ps1
 ```
 
@@ -124,7 +124,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\build.ps1
 
 ## مشارکت
 
-گزارش خطا، پیشنهاد و ترجمهٔ جدید را در [Issues](https://github.com/rezakm/diskpoilot/issues) بفرستید. مشارکت‌ها با همان مجوز زیر پذیرفته می‌شوند.
+گزارش خطا، پیشنهاد و ترجمهٔ جدید را در [Issues](https://github.com/rezakm/diskpilot/issues) بفرستید. مشارکت‌ها با همان مجوز زیر پذیرفته می‌شوند.
 
 ## مجوز
 
