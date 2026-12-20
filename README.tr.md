@@ -2,11 +2,11 @@
   <img src="icon.png" width="112" alt="DiskPilot simgesi">
 </p>
 
-<h1 align="center">DiskPilot: Windows için taşınabilir disk temizleme ve disk alanı analiz aracı</h1>
+<h1 align="center">DiskPilot: Windows ve Linux için taşınabilir disk temizleme ve disk alanı analiz aracı</h1>
 
 <p align="center">
   C sürücünüzde neyin yer kapladığını görün, gereksiz dosyaları temizleyin, yinelenen dosyaları bulun<br>
-  ve büyük önbellekleri başka bir sürücüye taşıyın. Windows 10 ve 11'de kurulum gerektirmeden çalışır.
+  ve büyük önbellekleri başka bir sürücüye taşıyın. Windows 10 ve 11 ile Linux'ta kurulum gerektirmeden çalışır.
 </p>
 
 <p align="center">
@@ -24,11 +24,34 @@ DiskPilot, 1 MB'tan küçük tek bir `.exe` dosyasıdır.
 
 Dosyayı istediğiniz klasörde veya bir USB bellekte tutabilirsiniz. Kaldırmak için dosyayı silin ([Bilgisayarınızda neleri saklar](#bilgisayarınızda-neleri-saklar) bölümüne bakın).
 
-**Gereksinimler:** 64 bit Windows 11 ya da 64 bit Windows 10 sürüm 1903 veya üzeri. DiskPilot'un ihtiyaç duyduğu tek şey olan .NET Framework 4.8 bu sürümlerde hazır gelir.
+**Windows gereksinimleri:** 64 bit Windows 11 ya da 64 bit Windows 10 sürüm 1903 veya üzeri. DiskPilot'un ihtiyaç duyduğu tek şey olan .NET Framework 4.8 bu sürümlerde hazır gelir.
 
 > **Windows SmartScreen:** dosya henüz dijital olarak imzalanmadığı için Windows ilk açılışta "Windows kişisel bilgisayarınızı korudu" uyarısını gösterebilir. Dosyayı yalnızca bu depodan indirin. Ardından **Ek bilgi → Yine de çalıştır** seçeneğini kullanın veya programı kaynak koddan kendiniz derleyin.
 
 Normal bir kurulum isterseniz `DiskPilot-Setup.exe` dosyasını kullanın. Programı yönetici izni gerektirmeden geçerli kullanıcı için kurar, Başlat menüsü ve masaüstü kısayollarıyla birlikte bir kaldırma programı ekler.
+
+## Linux (Ubuntu ve diğer masaüstleri), beta
+
+> Linux sürümü yenidir ve hâlâ beta aşamasındadır. Ubuntu 24.04 üzerinde denendi, ancak henüz pek çok masaüstünde denenmedi. *Pre-release* olarak işaretlenmiş sürümü seçin ve lütfen [sorunları bildirin](https://github.com/rezakm/diskpilot/issues).
+
+Linux sürümü aynı sayfalara ve dillere sahiptir; Ubuntu Desktop ile GNOME, KDE veya başka bir masaüstü kullanan diğer 64 bit Intel/AMD dağıtımları için hazırlanmıştır. .NET programın içindedir, başka bir şey kurmanız gerekmez.
+
+- **Taşınabilir:** `DiskPilot-x86_64.AppImage` dosyasını [Releases sayfasından](https://github.com/rezakm/diskpilot/releases) indirin, çalışmasına izin verin ve başlatın:
+
+  ```bash
+  chmod +x DiskPilot-x86_64.AppImage
+  ./DiskPilot-x86_64.AppImage
+  ```
+
+- **Ubuntu, Debian, Mint:** `.deb` dosyasını `sudo apt install ./diskpilot_*_amd64.deb` ile kurun.
+
+Linux'ta farklı olanlar:
+
+- Temizlik; APT veya DNF paketlerini, systemd günlüklerini, eski günlükleri, Snap sürümlerini, Flatpak önbelleklerini ve çöp kutusunu tanır.
+- DiskPilot normal kullanıcı olarak çalışır. Sistem dosyaları için parolanızı sistemin kendisi sorar.
+- Açık olan programların önbelleğine dokunulmaz.
+- Taşınan klasörün yerinde bir sembolik bağlantı kalır; hedef sürücü ext4 veya Btrfs gibi bir Linux dosya sistemi kullanmalıdır.
+- Arama dizinini yeniden oluşturmak gibi yalnızca Windows'a özgü araçlar bulunmaz.
 
 ## Özellikler
 
@@ -106,6 +129,14 @@ Betik, `dist\DiskPilot.exe` (taşınabilir uygulama) ve `dist\DiskPilot-Setup.ex
 | `Pages/` | WPF sayfaları |
 | `setup/` | Geçerli kullanıcı için kurulum programı |
 | `tools/` | Derleme, imzalama, simge ve çeviri betikleri |
+| `linux/` | Kendi `build.sh` betiği ve testleriyle Linux sürümü (.NET 10 ve Avalonia) |
+
+Linux paketlerini Linux üzerinde .NET SDK 10 ve [appimagetool](https://github.com/AppImage/appimagetool/releases) ile derlemek için:
+
+```bash
+cd linux
+APPIMAGETOOL=/path/to/appimagetool-x86_64.AppImage ./build.sh
+```
 
 ## Dil ekleme
 

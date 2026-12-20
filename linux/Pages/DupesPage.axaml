@@ -1,0 +1,80 @@
+<UserControl x:Class="DiskPilot.Pages.DupesPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DiskPilot">
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <StackPanel>
+            <TextBlock Text="{l:T 'فایل‌های تکراری'}" Classes="h1"/>
+            <TextBlock Classes="sub" Margin="0,4,0,10"
+                       Text="{l:T 'فایل‌هایی که محتوایشان کاملاً یکسان است پیدا می‌شوند. از هر گروه دست‌کم یک نسخه همیشه نگه داشته می‌شود و حذف‌شده‌ها به سطل زباله می‌روند.'}"/>
+            <CheckBox x:Name="SkipSystem" Content="{l:T 'رد کردن پوشه‌های سیستمی و برنامه‌ها'}" IsChecked="True" Margin="0,0,0,10" HorizontalAlignment="Left"
+                      ToolTip.Tip="{l:T 'پوشه‌های سیستم، پوشه‌های مخفی خانه، node_modules و ‎.git بررسی نمی‌شوند'}"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Classes="card" Padding="12">
+            <StackPanel>
+                <WrapPanel>
+                    <ComboBox x:Name="DriveBox" Width="190" Margin="0,2,8,2" SelectionChanged="Drive_Changed"/>
+                    <Button Content="{l:T 'انتخاب پوشه…'}" Classes="btn" Margin="0,2,14,2" VerticalAlignment="Center" Click="PickFolder_Click"/>
+                    <TextBlock Text="{l:T 'حداقل حجم:'}" Classes="sub" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="MinBox" Width="104" Margin="0,2,14,2" SelectedIndex="1" FlowDirection="LeftToRight">
+                        <ComboBoxItem Content="1 MB" Tag="1"/>
+                        <ComboBoxItem Content="10 MB" Tag="10"/>
+                        <ComboBoxItem Content="100 MB" Tag="100"/>
+                        <ComboBoxItem Content="1 GB" Tag="1024"/>
+                    </ComboBox>
+                    <Button x:Name="ScanBtn" Content="{l:T 'جست‌وجوی تکراری‌ها'}" Classes="btn primary" Margin="0,2,8,2" VerticalAlignment="Center" Click="Scan_Click"/>
+                    <Button x:Name="CancelBtn" Content="{l:T 'لغو'}" Classes="btn" Margin="0,2,0,2" VerticalAlignment="Center" IsVisible="False" Click="Cancel_Click"/>
+                </WrapPanel>
+                <TextBlock x:Name="StatusText" Classes="sub one status" Margin="2,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="0,12,0,8" ColumnDefinitions="*,Auto">
+            <WrapPanel>
+                <Button Content="{l:T 'انتخاب خودکار (نگه‌داشتن قدیمی‌ترین)'}" Classes="btn" Margin="0,0,8,0" Click="AutoSelect_Click"/>
+                <Button Content="{l:T 'هیچ‌کدام'}" Classes="btn" Margin="0,0,8,0" Click="SelectNone_Click"/>
+                <Button x:Name="DeleteBtn" Content="{l:T 'انتقال انتخاب‌شده‌ها به سطل زباله'}" Classes="btn danger" IsEnabled="False" Click="Delete_Click"/>
+            </WrapPanel>
+            <TextBlock x:Name="TotalText" Grid.Column="1" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource GoodBrush}" Margin="8,0,4,0"/>
+        </Grid>
+
+        <Border Grid.Row="3" Classes="card" Padding="8">
+            <Grid>
+                <TextBlock x:Name="EmptyText" Text="{l:T 'یک درایو یا پوشه انتخاب کنید و جست‌وجو را شروع کنید.'}" Classes="sub" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                <ListBox x:Name="GroupList" IsVisible="False">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4" Spacing="10">
+                                    <l:Icon Kind="copy" Size="16" Brush="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13.5" VerticalAlignment="Center"/>
+                                    <Border Classes="badge">
+                                        <TextBlock Text="{Binding WastedText}" Foreground="{DynamicResource WarnBrush}" FontSize="11.5" FontWeight="Bold"/>
+                                    </Border>
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding Files}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="24,3,0,3" ColumnDefinitions="30,*,100,40">
+                                                <CheckBox IsChecked="{Binding Checked, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                                                    <TextBlock Text="{Binding Name}" Classes="ltr one"/>
+                                                    <TextBlock Text="{Binding Folder}" Classes="sub one ltr" FontSize="11.5"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="2" Text="{Binding DateText}" Foreground="{DynamicResource SubBrush}" FontSize="12" Classes="num"/>
+                                                <Button Grid.Column="3" Classes="btn flat" Padding="6" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Reveal_Click" ToolTip.Tip="{l:T 'نمایش در مدیر فایل'}">
+                                                    <l:Icon Kind="open" Size="15" Brush="{DynamicResource SubBrush}"/>
+                                                </Button>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,73 @@
+<Window x:Class="DiskPilot.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:DiskPilot"
+        xmlns:p="clr-namespace:DiskPilot.Pages"
+        Title="DiskPilot" Icon="avares://diskpilot/Assets/icon.png" Width="1220" Height="780" MinWidth="1000" MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+    <Grid ColumnDefinitions="236,*">
+        <!-- sidebar -->
+        <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="14,18,14,16">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,2,0,20">
+                    <Border Width="38" Height="38" CornerRadius="11" Background="{StaticResource AccentGradient}">
+                        <l:Icon Kind="drive" Size="21" Brush="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="DiskPilot" FontSize="17" FontWeight="Bold"/>
+                        <TextBlock Text="{l:T 'مدیریت فضا و کارایی'}" Classes="sub" FontSize="11"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Border DockPanel.Dock="Bottom" Classes="card" Padding="12" CornerRadius="12">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <l:Icon x:Name="AdminIcon" Kind="shield" Size="16" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="AdminText" FontWeight="Bold" FontSize="12.5"/>
+                        </StackPanel>
+                        <TextBlock x:Name="AdminHint" Classes="sub" FontSize="11.5" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Button DockPanel.Dock="Bottom" Classes="btn flat" Margin="0,0,0,8" Padding="13,8" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="About_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <l:Icon Kind="info" Size="17" Brush="{DynamicResource SubBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{l:T 'درباره و بازخورد'}" Foreground="{DynamicResource SubBrush}"/>
+                    </StackPanel>
+                </Button>
+
+                <DockPanel DockPanel.Dock="Bottom" Margin="4,6,4,6" ToolTip.Tip="{l:T 'زبان برنامه'}">
+                    <l:Icon Kind="globe" Size="17" Brush="{DynamicResource SubBrush}" VerticalAlignment="Center" Margin="10,0,10,0"/>
+                    <ComboBox x:Name="LangBox" HorizontalAlignment="Stretch" SelectionChanged="Lang_Changed"/>
+                </DockPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <RadioButton x:Name="NavHome" Classes="nav" Tag="home" Content="{l:T 'داشبورد'}" GroupName="nav" IsCheckedChanged="Nav_Changed"/>
+                        <RadioButton x:Name="NavAnalyze" Classes="nav" Tag="chart" Content="{l:T 'تحلیل فضا'}" GroupName="nav" IsCheckedChanged="Nav_Changed"/>
+                        <RadioButton x:Name="NavClean" Classes="nav" Tag="trash" Content="{l:T 'پاک‌سازی'}" GroupName="nav" IsCheckedChanged="Nav_Changed"/>
+                        <RadioButton x:Name="NavDupes" Classes="nav" Tag="copy" Content="{l:T 'فایل‌های تکراری'}" GroupName="nav" IsCheckedChanged="Nav_Changed"/>
+                        <RadioButton x:Name="NavDev" Classes="nav" Tag="code" Content="{l:T 'پاک‌سازی پروژه‌ها'}" GroupName="nav" IsCheckedChanged="Nav_Changed"/>
+                        <RadioButton x:Name="NavApps" Classes="nav" Tag="apps" Content="{l:T 'برنامه‌های نصب‌شده'}" GroupName="nav" IsCheckedChanged="Nav_Changed"/>
+                        <RadioButton x:Name="NavMove" Classes="nav" Tag="move" Content="{l:T 'انتقال به درایو دیگر'}" GroupName="nav" IsCheckedChanged="Nav_Changed"/>
+                        <RadioButton x:Name="NavBoost" Classes="nav" Tag="gauge" Content="{l:T 'افزایش کارایی'}" GroupName="nav" IsCheckedChanged="Nav_Changed"/>
+                        <RadioButton x:Name="NavSettings" Classes="nav" Tag="settings" Content="{l:T 'تنظیمات و گزارش'}" GroupName="nav" IsCheckedChanged="Nav_Changed"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- content -->
+        <Grid Grid.Column="1" Margin="26,22,26,22">
+            <p:DashboardPage x:Name="PageHome"/>
+            <p:AnalyzePage x:Name="PageAnalyze" IsVisible="False"/>
+            <p:CleanPage x:Name="PageClean" IsVisible="False"/>
+            <p:DupesPage x:Name="PageDupes" IsVisible="False"/>
+            <p:DevPage x:Name="PageDev" IsVisible="False"/>
+            <p:AppsPage x:Name="PageApps" IsVisible="False"/>
+            <p:MovePage x:Name="PageMove" IsVisible="False"/>
+            <p:BoostPage x:Name="PageBoost" IsVisible="False"/>
+            <p:SettingsPage x:Name="PageSettings" IsVisible="False"/>
+        </Grid>
+    </Grid>
+</Window>

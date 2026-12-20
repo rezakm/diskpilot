@@ -1,0 +1,86 @@
+<UserControl x:Class="DiskPilot.Pages.DevPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DiskPilot">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+        <StackPanel>
+            <TextBlock Text="{l:T 'پاک‌سازی پروژه‌ها'}" Classes="h1"/>
+            <TextBlock Classes="sub" Margin="0,4,0,14"
+                       Text="{l:T 'پوشه‌های وابستگی و build پروژه‌ها (node_modules، ‎.venv، bin/obj، target، build…) که با یک دستور نصب یا build دوباره ساخته می‌شوند. کد پروژه دست نمی‌خورد.'}"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Classes="card" Padding="12">
+            <StackPanel>
+                <WrapPanel>
+                    <ComboBox x:Name="DriveBox" Width="190" Margin="0,2,8,2" SelectionChanged="Drive_Changed"/>
+                    <Button Content="{l:T 'انتخاب پوشه…'}" Classes="btn" Margin="0,2,14,2" VerticalAlignment="Center" Click="PickFolder_Click"/>
+                    <TextBlock Text="{l:T 'پروژه دست‌نخورده از:'}" Classes="sub" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="AgeBox" Width="140" Margin="0,2,14,2" SelectedIndex="2" SelectionChanged="Age_Changed">
+                        <ComboBoxItem Content="{l:T 'همه'}" Tag="0"/>
+                        <ComboBoxItem Content="{l:T 'یک ماه'}" Tag="30"/>
+                        <ComboBoxItem Content="{l:T 'سه ماه'}" Tag="90"/>
+                        <ComboBoxItem Content="{l:T 'شش ماه'}" Tag="180"/>
+                        <ComboBoxItem Content="{l:T 'یک سال'}" Tag="365"/>
+                    </ComboBox>
+                    <Button x:Name="ScanBtn" Content="{l:T 'جست‌وجوی پروژه‌ها'}" Classes="btn primary" Margin="0,2,8,2" VerticalAlignment="Center" Click="Scan_Click"/>
+                    <Button x:Name="CancelBtn" Content="{l:T 'لغو'}" Classes="btn" Margin="0,2,0,2" VerticalAlignment="Center" IsVisible="False" Click="Cancel_Click"/>
+                </WrapPanel>
+                <TextBlock x:Name="StatusText" Classes="sub one status" Margin="2,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="0,12,0,8" ColumnDefinitions="*,Auto">
+            <WrapPanel>
+                <Button Content="{l:T 'انتخاب همه'}" Classes="btn" Margin="0,0,8,0" Click="SelectAll_Click"/>
+                <Button Content="{l:T 'هیچ‌کدام'}" Classes="btn" Margin="0,0,8,0" Click="SelectNone_Click"/>
+                <Button x:Name="DeleteBtn" Content="{l:T 'حذف پوشه‌های انتخاب‌شده'}" Classes="btn danger" IsEnabled="False" Click="Delete_Click"/>
+            </WrapPanel>
+            <TextBlock x:Name="TotalText" Grid.Column="1" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource GoodBrush}" Margin="8,0,4,0"/>
+        </Grid>
+
+        <Border Grid.Row="3" Classes="card" Padding="8">
+            <Grid>
+                <TextBlock x:Name="EmptyText" Text="{l:T 'درایو یا پوشهٔ پروژه‌هایتان را انتخاب کنید و جست‌وجو را شروع کنید.'}" Classes="sub" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                <ListBox x:Name="ItemList" IsVisible="False">
+                    <ListBox.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="{l:T 'باز کردن در مدیر فایل'}" Click="Open_Click"/>
+                        </ContextMenu>
+                    </ListBox.ContextMenu>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="34,*,Auto,160,100">
+                                <CheckBox IsChecked="{Binding Checked, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Path}" Classes="ltr one" VerticalAlignment="Center" Margin="0,0,12,0" ToolTip.Tip="{Binding Path}"/>
+                                <Border Grid.Column="2" Classes="badge">
+                                    <TextBlock Text="{Binding Kind}" Foreground="{DynamicResource AccentBrush}" FontSize="11.5" FontWeight="Bold" FlowDirection="LeftToRight"/>
+                                </Border>
+                                <TextBlock Grid.Column="3" Text="{Binding AgeText}" Classes="sub one" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                                <TextBlock Grid.Column="4" Text="{Binding SizeText}" FontWeight="Bold" Classes="num"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <!-- Docker -->
+        <Border x:Name="DockerCard" Grid.Row="4" Classes="card" Padding="14" Margin="0,12,0,0" IsVisible="False">
+            <Grid ColumnDefinitions="*,16,*">
+                <StackPanel>
+                    <TextBlock Text="Docker" Classes="h2"/>
+                    <TextBlock Classes="sub" FontSize="12" Margin="0,3,0,8" Text="{l:T 'ایمیج‌ها و کش build داکر معمولاً بیشترین فضا را می‌گیرند. Volumeها دست نمی‌خورند.'}"/>
+                    <WrapPanel>
+                        <Button Content="{l:T 'نمایش مصرف Docker'}" Classes="btn" Padding="12,6" Margin="0,0,8,6" Click="DockerDf_Click"/>
+                        <Button Content="{l:T 'حذف ایمیج و کش بلااستفادهٔ Docker'}" Classes="btn" Padding="12,6" Margin="0,0,8,6" Click="DockerPrune_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+                <Border Grid.Column="2" Background="{DynamicResource SoftBrush}" CornerRadius="9" Padding="10" Height="104">
+                    <ScrollViewer x:Name="LogScroll" HorizontalScrollBarVisibility="Auto" FlowDirection="LeftToRight">
+                        <TextBlock x:Name="LogText" Foreground="{DynamicResource SubBrush}" FontSize="11.5" FontFamily="{StaticResource MonoFont}"/>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

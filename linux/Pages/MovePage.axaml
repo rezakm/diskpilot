@@ -1,0 +1,68 @@
+<UserControl x:Class="DiskPilot.Pages.MovePage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DiskPilot">
+    <Grid RowDefinitions="Auto,Auto,*,110">
+        <StackPanel>
+            <TextBlock Text="{l:T 'انتقال به درایو دیگر'}" Classes="h1"/>
+            <TextBlock Classes="sub" Margin="0,4,0,14"
+                       Text="{l:T 'پوشه به درایو مقصد کپی و با اصل مقایسه می‌شود و در مسیر قبلی یک لینک نمادین (symlink) می‌ماند؛ پس برنامه‌ها بدون تغییر کار می‌کنند. هر انتقال قابل بازگردانی است.'}"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Classes="card" Padding="12">
+            <StackPanel>
+                <WrapPanel>
+                    <TextBlock Text="{l:T 'درایو مقصد:'}" Classes="sub" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="DriveBox" Width="230" Margin="0,2,14,2" SelectionChanged="Drive_Changed">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="{Binding Title}" FlowDirection="LeftToRight"/>
+                                    <TextBlock Text="{Binding FreeText}" Foreground="{DynamicResource SubBrush}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{l:T 'پوشه:'}" Classes="sub" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="TargetBox" Width="230" Margin="0,2,8,2" FlowDirection="LeftToRight"/>
+                    <Button Content="{l:T 'انتخاب پوشه…'}" Classes="btn" Margin="0,2,14,2" VerticalAlignment="Center" Click="PickTarget_Click"/>
+                    <Button Content="{l:T 'افزودن پوشه'}" Classes="btn" Margin="0,2,8,2" VerticalAlignment="Center" Click="AddCustom_Click" ToolTip.Tip="{l:T 'افزودن یک پوشهٔ دلخواه به فهرست'}"/>
+                    <Button Classes="btn" Margin="0,2,0,2" Padding="9,8" VerticalAlignment="Center" Click="Refresh_Click" ToolTip.Tip="{l:T 'بازخوانی'}">
+                        <l:Icon Kind="refresh" Size="15" Brush="{DynamicResource TextBrush}"/>
+                    </Button>
+                </WrapPanel>
+                <TextBlock x:Name="NoDriveText" Classes="sub" Foreground="{DynamicResource WarnBrush}" Margin="2,6,0,0" IsVisible="False"
+                           Text="{l:T 'درایو دیگری با فایل‌سیستم لینوکس (مثل ext4 یا Btrfs) وصل نیست. درایوهای NTFS و exFAT برای این کار مناسب نیستند.'}"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Classes="card" Padding="8" Margin="0,12,0,0">
+            <ListBox x:Name="ItemList">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,Auto,90,130">
+                            <StackPanel Margin="0,0,14,0">
+                                <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Source}" Classes="sub one ltr" FontSize="11.5"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Classes="badge" Margin="0,0,10,0" MaxWidth="330">
+                                <TextBlock Text="{Binding StateText}" Foreground="{Binding StateBrush}" FontSize="11.5" FontWeight="Bold" Classes="one"/>
+                            </Border>
+                            <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontWeight="Bold" Classes="num"/>
+                            <Panel Grid.Column="3" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <Button Content="{l:T 'انتقال'}" Classes="btn primary" Padding="10,6" HorizontalAlignment="Stretch" Click="Move_Click" IsVisible="{Binding CanMove}"/>
+                                <Button Content="{l:T 'بازگردانی'}" Classes="btn" Padding="10,6" HorizontalAlignment="Stretch" Click="Restore_Click" IsVisible="{Binding CanRestore}"/>
+                            </Panel>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <Border Grid.Row="3" Classes="card" Padding="10" Margin="0,12,0,0">
+            <ScrollViewer x:Name="LogScroll">
+                <TextBlock x:Name="LogText" Classes="sub" FontSize="12" Text="{l:T 'گزارش عملیات اینجا نمایش داده می‌شود.'}"/>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

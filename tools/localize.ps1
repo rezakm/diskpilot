@@ -9,7 +9,7 @@ $keys = New-Object System.Collections.Generic.List[string]
 $utf8 = New-Object Text.UTF8Encoding $false
 
 # ---------- XAML ----------
-foreach ($f in Get-ChildItem $Root -Recurse -Filter *.xaml | Where-Object { $_.FullName -notmatch '\\(obj|bin|dist)\\' }) {
+foreach ($f in Get-ChildItem $Root -Recurse -Filter *.xaml | Where-Object { $_.FullName -notmatch '\\(obj|bin|dist|linux)\\' }) {
     $t = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8); $orig = $t
     $t = [regex]::Replace($t, '([\w.:]+)="([^"{]*' + $fa + '[^"]*)"', { param($m) $m.Groups[1].Value + '="{l:T ''' + $m.Groups[2].Value + '''}"' })
     if ($t -match '\{l:T ' -and $t -notmatch 'xmlns:l=') {
@@ -22,7 +22,7 @@ foreach ($f in Get-ChildItem $Root -Recurse -Filter *.xaml | Where-Object { $_.F
 # ---------- C# ----------
 # one alternation that tokenises every kind of string literal, so quotes never get mis-paired
 $lit = '(?<pre>L\.T\()?(?<s>\$@"(?:[^"]|"")*"|@\$"(?:[^"]|"")*"|@"(?:[^"]|"")*"|\$"(?:[^"\\]|\\.)*"|"(?:[^"\\]|\\.)*")'
-foreach ($f in Get-ChildItem $Root -Recurse -Filter *.cs | Where-Object { $_.FullName -notmatch '\\(obj|bin|dist)\\' -and $skip -notcontains $_.Name }) {
+foreach ($f in Get-ChildItem $Root -Recurse -Filter *.cs | Where-Object { $_.FullName -notmatch '\\(obj|bin|dist|linux)\\' -and $skip -notcontains $_.Name }) {
     $t = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8); $orig = $t
     $t = [regex]::Replace($t, $lit, {
         param($m)

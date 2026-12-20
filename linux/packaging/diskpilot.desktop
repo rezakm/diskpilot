@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=DiskPilot
+GenericName=Disk Cleaner
+GenericName[fa]=پاک‌سازی دیسک
+GenericName[es]=Limpiador de disco
+GenericName[tr]=Disk Temizleyici
+Comment=Analyze disk space, clean junk files and find duplicates
+Comment[fa]=تحلیل فضای دیسک، پاک‌سازی فایل‌های زائد و یافتن فایل‌های تکراری
+Comment[es]=Analiza el espacio en disco, limpia archivos basura y encuentra duplicados
+Comment[tr]=Disk alanını analiz edin, gereksiz dosyaları temizleyin ve yinelenenleri bulun
+Exec=diskpilot
+Icon=diskpilot
+Terminal=false
+Categories=System;Filesystem;Utility;
+Keywords=disk;space;cleaner;junk;cache;duplicate;treemap;storage;
+StartupWMClass=diskpilot

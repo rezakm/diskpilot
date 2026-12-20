@@ -1,0 +1,73 @@
+<UserControl x:Class="DiskPilot.Pages.SettingsPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DiskPilot">
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <StackPanel>
+            <TextBlock Text="{l:T 'تنظیمات و گزارش'}" Classes="h1"/>
+            <TextBlock Text="{l:T 'ظاهر برنامه، شیوهٔ حذف فایل‌ها، نسخهٔ جدید و فهرست کارهایی که برنامه انجام داده است'}" Classes="sub" Margin="0,4,0,14"/>
+        </StackPanel>
+
+        <UniformGrid Grid.Row="1" Columns="3" Margin="-6,0">
+            <Border Classes="card" Margin="6">
+                <StackPanel>
+                    <TextBlock Text="{l:T 'ظاهر'}" Classes="h2"/>
+                    <TextBlock Text="{l:T 'تم تیره یا روشن'}" Classes="sub" Margin="0,3,0,12"/>
+                    <Border Background="{DynamicResource SoftBrush}" CornerRadius="10" Padding="2" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="DarkBtn" Classes="seg" Content="{l:T 'تیره'}" GroupName="theme" IsCheckedChanged="Theme_Changed"/>
+                            <RadioButton x:Name="LightBtn" Classes="seg" Content="{l:T 'روشن'}" GroupName="theme" IsCheckedChanged="Theme_Changed"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card" Margin="6">
+                <StackPanel>
+                    <TextBlock Text="{l:T 'حذف قابل بازگشت'}" Classes="h2"/>
+                    <TextBlock Classes="sub" Margin="0,3,0,12" Text="{l:T 'فایل‌های پاک‌شده به سطل زباله می‌روند. تا خالی کردن سطل، فضایی آزاد نمی‌شود. فایل‌های موقت و سیستمی مستقیم حذف می‌شوند.'}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ToggleSwitch x:Name="RecycleSwitch" IsCheckedChanged="Recycle_Changed"/>
+                        <TextBlock Text="{l:T 'انتقال به سطل زباله'}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card" Margin="6">
+                <StackPanel>
+                    <TextBlock Text="{l:T 'به‌روزرسانی'}" Classes="h2"/>
+                    <TextBlock x:Name="VersionText" Classes="sub" Margin="0,3,0,12"/>
+                    <Button x:Name="UpdateBtn" Content="{l:T 'بررسی نسخهٔ جدید'}" Classes="btn" HorizontalAlignment="Left" Click="Update_Click"/>
+                    <TextBlock x:Name="UpdateText" Margin="0,8,0,0" TextWrapping="Wrap" FontSize="12.5"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Grid Grid.Row="2" Margin="0,18,0,8" ColumnDefinitions="*,Auto,Auto">
+            <TextBlock Text="{l:T 'گزارش عملیات'}" Classes="h2" VerticalAlignment="Center"/>
+            <Button Grid.Column="1" Content="{l:T 'باز کردن فایل گزارش'}" Classes="btn" Padding="12,6" Click="OpenLog_Click"/>
+            <Button Grid.Column="2" Content="{l:T 'پاک کردن گزارش'}" Classes="btn" Padding="12,6" Margin="8,0,0,0" Click="ClearLog_Click"/>
+        </Grid>
+
+        <Border Grid.Row="3" Classes="card" Padding="8">
+            <Grid>
+                <TextBlock x:Name="EmptyText" Text="{l:T 'هنوز عملیاتی ثبت نشده است. هر حذف، انتقال یا ابزاری که اجرا کنید اینجا ثبت می‌شود.'}" Classes="sub"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                <ListBox x:Name="LogList" IsVisible="False">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="146,Auto,*,90">
+                                <TextBlock Text="{Binding Time}" Classes="sub one ltr" FontSize="12" VerticalAlignment="Center"/>
+                                <Border Grid.Column="1" Classes="badge" Margin="0,0,12,0">
+                                    <TextBlock Text="{Binding KindText}" Foreground="{DynamicResource AccentBrush}" FontSize="11.5" FontWeight="Bold"/>
+                                </Border>
+                                <TextBlock Grid.Column="2" Text="{Binding Detail}" Classes="ltr one" VerticalAlignment="Center" ToolTip.Tip="{Binding Detail}"/>
+                                <TextBlock Grid.Column="3" Text="{Binding SizeText}" FontWeight="Bold" Classes="num"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

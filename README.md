@@ -2,11 +2,11 @@
   <img src="icon.png" width="112" alt="DiskPilot icon">
 </p>
 
-<h1 align="center">DiskPilot: portable disk cleaner and disk space analyzer for Windows</h1>
+<h1 align="center">DiskPilot: portable disk cleaner and disk space analyzer for Windows and Linux</h1>
 
 <p align="center">
   Find out what is taking up space on your C drive, clean junk files, find duplicate files<br>
-  and move large caches to another drive. Runs on Windows 10 and 11 without installation.
+  and move large caches to another drive. Runs on Windows 10 and 11 and on Linux without installation.
 </p>
 
 <p align="center">
@@ -24,11 +24,34 @@ DiskPilot is a single `.exe` file of less than 1 MB.
 
 You can keep it in any folder or on a USB stick. To remove it, delete the file (see [What it stores](#what-it-stores-on-your-computer)).
 
-**Requirements:** 64-bit Windows 11, or 64-bit Windows 10 version 1903 or later. These versions already include .NET Framework 4.8, the only thing DiskPilot needs.
+**Windows requirements:** 64-bit Windows 11, or 64-bit Windows 10 version 1903 or later. These versions already include .NET Framework 4.8, the only thing DiskPilot needs.
 
 > **Windows SmartScreen:** the file is not digitally signed yet, so Windows may show "Windows protected your PC" the first time. Download it only from this repository. Then choose **More info → Run anyway**, or build it yourself from the source code.
 
 If you prefer a normal installation, use `DiskPilot-Setup.exe`. It installs for the current user without administrator rights, and adds Start menu and desktop shortcuts and an uninstaller.
+
+## Linux (Ubuntu and other desktops), beta
+
+> The Linux edition is new and still a beta. It has been tested on Ubuntu 24.04, but not yet on many desktops. Look for the release marked *Pre-release*, and please [report problems](https://github.com/rezakm/diskpilot/issues).
+
+The Linux edition has the same pages and languages, made for Ubuntu Desktop and other 64-bit Intel/AMD distributions with GNOME, KDE or another desktop. .NET is included, so there is nothing else to install.
+
+- **Portable:** download `DiskPilot-x86_64.AppImage` from the [Releases page](https://github.com/rezakm/diskpilot/releases), allow it to run, and start it:
+
+  ```bash
+  chmod +x DiskPilot-x86_64.AppImage
+  ./DiskPilot-x86_64.AppImage
+  ```
+
+- **Ubuntu, Debian, Mint:** install the `.deb` file with `sudo apt install ./diskpilot_*_amd64.deb`.
+
+What is different on Linux:
+
+- Cleanup knows APT or DNF packages, systemd journals, old logs, Snap revisions, Flatpak caches and the trash.
+- DiskPilot runs as a normal user. For system files, the system itself asks for your password.
+- Caches of programs that are open are left alone.
+- Moving a folder leaves a symbolic link, and the target drive must use a Linux file system such as ext4 or Btrfs.
+- Windows-only tools, such as rebuilding the search index, are not included.
 
 ## Features
 
@@ -106,6 +129,14 @@ The script creates `dist\DiskPilot.exe` (the portable app) and `dist\DiskPilot-S
 | `Pages/` | The WPF pages |
 | `setup/` | The per-user installer |
 | `tools/` | Build, signing, icon and translation scripts |
+| `linux/` | The Linux edition (.NET 10 and Avalonia) with its own `build.sh` and tests |
+
+To build the Linux packages on Linux, with the .NET SDK 10 and [appimagetool](https://github.com/AppImage/appimagetool/releases):
+
+```bash
+cd linux
+APPIMAGETOOL=/path/to/appimagetool-x86_64.AppImage ./build.sh
+```
 
 ## Add a language
 

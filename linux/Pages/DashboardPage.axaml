@@ -1,0 +1,124 @@
+<UserControl x:Class="DiskPilot.Pages.DashboardPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DiskPilot">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,14,0">
+            <TextBlock Text="{l:T 'داشبورد'}" Classes="h1"/>
+            <TextBlock Text="{l:T 'وضعیت درایوها و سیستم در یک نگاه'}" Classes="sub" Margin="0,4,0,16"/>
+
+            <!-- hero -->
+            <Border CornerRadius="16" Padding="24" Background="{StaticResource AccentGradient}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel>
+                        <TextBlock x:Name="HeroTitle" FontSize="20" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="HeroSub" Foreground="#E6FFFFFF" Margin="0,6,0,14" TextWrapping="Wrap"/>
+                        <ProgressBar x:Name="HeroBar" Height="10" Foreground="White" Background="#40FFFFFF" MaxWidth="520"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0,0,0" Spacing="8">
+                        <Button Content="{l:T 'اسکن فایل‌های زائد'}" Classes="btn" Background="White" Foreground="#3B4DB8" FontWeight="Bold" BorderBrush="Transparent"
+                                Padding="22,9" HorizontalAlignment="Stretch" Click="Clean_Click"/>
+                        <Button Content="{l:T 'تحلیل کامل درایو سیستم'}" Classes="btn" Background="#33FFFFFF" Foreground="White" BorderBrush="#55FFFFFF"
+                                Padding="22,8" HorizontalAlignment="Stretch" Click="AnalyzeSystem_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- stats -->
+            <UniformGrid Columns="3" Margin="-6,14,-6,0">
+                <Border Classes="card" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="{l:T 'حافظهٔ RAM'}" Classes="sub"/>
+                        <TextBlock x:Name="RamText" FontSize="18" FontWeight="Bold" Margin="0,6,0,10" Classes="ltr"/>
+                        <ProgressBar x:Name="RamBar"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="card" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="{l:T 'پردازنده'}" Classes="sub"/>
+                        <TextBlock x:Name="CpuText" FontSize="14" FontWeight="Bold" Margin="0,8,0,4" TextWrapping="Wrap" Classes="ltr"/>
+                        <TextBlock x:Name="CpuSub" Classes="sub"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="card" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="{l:T 'میان‌بُر'}" Classes="sub"/>
+                        <Button Classes="btn" Margin="0,8,0,0" Padding="10,7" HorizontalAlignment="Stretch" Click="Move_Click">
+                            <TextBlock Text="{l:T 'انتقال کش‌ها به درایو دیگر'}" TextWrapping="Wrap" TextAlignment="Center"/>
+                        </Button>
+                        <Button Classes="btn" Margin="0,8,0,0" Padding="10,7" HorizontalAlignment="Stretch" Click="Boost_Click">
+                            <TextBlock Text="{l:T 'ابزارهای افزایش کارایی'}" TextWrapping="Wrap" TextAlignment="Center"/>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- background monitor -->
+            <Border Classes="card" Margin="0,14,0,0">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <l:Icon Kind="bell" Size="18" Brush="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{l:T 'پایش خودکار و هشدار'}" Classes="h2"/>
+                        </StackPanel>
+                        <TextBlock Classes="sub" Margin="0,6,0,12"
+                                   Text="{l:T 'برنامه در پس‌زمینه می‌ماند و اگر درایوی کم‌جا شود، فضای خالی یک‌باره کم شود یا فایل زائد زیادی جمع شود، خبر می‌دهد.'}"/>
+                        <WrapPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,26,6">
+                                <ToggleSwitch x:Name="MonitorSwitch" IsCheckedChanged="Monitor_Changed"/>
+                                <TextBlock Text="{l:T 'پایش در پس‌زمینه'}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,26,6">
+                                <ToggleSwitch x:Name="AutoStartSwitch" IsCheckedChanged="AutoStart_Changed"/>
+                                <TextBlock Text="{l:T 'اجرا هنگام ورود به سیستم'}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6" Spacing="8">
+                                <TextBlock Text="{l:T 'هشدار وقتی فضای خالی کمتر شد از:'}" Classes="sub" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="ThresholdBox" Width="100" FlowDirection="LeftToRight" SelectionChanged="Threshold_Changed">
+                                    <ComboBoxItem Content="5 GB" Tag="5"/>
+                                    <ComboBoxItem Content="10 GB" Tag="10"/>
+                                    <ComboBoxItem Content="15 GB" Tag="15"/>
+                                    <ComboBoxItem Content="25 GB" Tag="25"/>
+                                    <ComboBoxItem Content="50 GB" Tag="50"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </WrapPanel>
+                        <TextBlock x:Name="MonitorResult" Margin="0,8,0,0" TextWrapping="Wrap" IsVisible="False"/>
+                    </StackPanel>
+                    <Button x:Name="CheckBtn" Grid.Column="1" Content="{l:T 'بررسی همین حالا'}" Classes="btn" VerticalAlignment="Top" Margin="16,0,0,0" Click="CheckNow_Click"/>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="{l:T 'درایوها'}" Classes="h2" Margin="0,20,0,8"/>
+            <ItemsControl x:Name="Drives" Margin="-6,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Classes="card" Margin="6">
+                            <StackPanel>
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <Border Width="36" Height="36" CornerRadius="10" Background="#226D8BFF">
+                                        <l:Icon Kind="drive" Size="19" Brush="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="14" Classes="ltr one" ToolTip.Tip="{Binding Title}"/>
+                                        <TextBlock Text="{Binding Kind}" Classes="sub" FontSize="11.5"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{Binding PercentText}" Foreground="{Binding BarBrush}" FontWeight="Bold" FontSize="15" VerticalAlignment="Center"/>
+                                </Grid>
+                                <ProgressBar Value="{Binding Percent, Mode=OneWay}" Foreground="{Binding BarBrush}" Margin="0,14,0,8"/>
+                                <Grid>
+                                    <TextBlock Text="{Binding FreeText}" Classes="sub"/>
+                                    <TextBlock Text="{Binding TotalText}" Classes="sub" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Button Content="{l:T 'تحلیل فضا'}" Classes="btn" Margin="0,12,0,0" HorizontalAlignment="Stretch" Tag="{Binding Root}" Click="Analyze_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

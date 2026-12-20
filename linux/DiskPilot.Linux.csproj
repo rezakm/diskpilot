@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>diskpilot</AssemblyName>
+    <RootNamespace>DiskPilot</RootNamespace>
+    <Version>1.1.0</Version>
+    <Product>DiskPilot</Product>
+    <Company>Reza Kane</Company>
+    <Authors>Reza Kane</Authors>
+    <Copyright>Copyright (c) 2026 Reza Kane</Copyright>
+    <Description>Disk space analysis, cleanup and performance tool</Description>
+    <!-- no dependency on the distribution's ICU version -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**;packaging\**;out\**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- translations shared with the Windows edition -->
+    <Compile Include="..\Core\Strings.cs" Link="Core\Strings.cs" />
+    <EmbeddedResource Include="strings\*.txt" LogicalName="strings.%(Filename).txt" />
+    <AvaloniaResource Include="Assets\**" />
+    <InternalsVisibleTo Include="DiskPilot.Linux.Tests" />
+  </ItemGroup>
+</Project>

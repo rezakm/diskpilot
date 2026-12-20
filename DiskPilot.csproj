@@ -12,8 +12,8 @@
     <Prefer32Bit>false</Prefer32Bit>
     <Version>1.0.1</Version>
     <Product>DiskPilot</Product>
-    <!-- the installer project lives in a sub-folder and must not be compiled into the app -->
-    <DefaultItemExcludes>$(DefaultItemExcludes);setup\**;dist\**</DefaultItemExcludes>
+    <!-- the installer and the Linux edition live in sub-folders and must not be compiled into the app -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);setup\**;dist\**;linux\**</DefaultItemExcludes>
     <AssemblyTitle>DiskPilot</AssemblyTitle>
     <Description>Disk space analysis, cleanup and performance tool</Description>
     <Company>Reza Kane</Company>

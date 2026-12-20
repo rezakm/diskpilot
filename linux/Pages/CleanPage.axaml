@@ -1,0 +1,67 @@
+<UserControl x:Class="DiskPilot.Pages.CleanPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DiskPilot">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <StackPanel>
+            <TextBlock Text="{l:T 'پاک‌سازی'}" Classes="h1"/>
+            <TextBlock Classes="sub" Margin="0,4,0,14"
+                       Text="{l:T 'موارد «بی‌خطر» خودکار دوباره ساخته می‌شوند. موارد «با احتیاط» به سیستم آسیبی نمی‌زنند ولی باید دوباره دانلود یا ساخته شوند.'}"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Classes="card" Padding="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <WrapPanel VerticalAlignment="Center">
+                    <Button x:Name="ScanBtn" Content="{l:T 'اسکن فایل‌های زائد'}" Classes="btn primary" Margin="0,2,8,2" Click="Scan_Click"/>
+                    <Button x:Name="CleanBtn" Content="{l:T 'پاک‌سازی موارد انتخاب‌شده'}" Classes="btn danger" Margin="0,2,8,2" IsEnabled="False" Click="Clean_Click"/>
+                    <Button Content="{l:T 'انتخاب بی‌خطرها'}" Classes="btn" Margin="0,2,8,2" Click="SelectSafe_Click"/>
+                    <Button Content="{l:T 'هیچ‌کدام'}" Classes="btn" Margin="0,2,8,2" Click="SelectNone_Click"/>
+                </WrapPanel>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,4,0" MaxWidth="360">
+                    <TextBlock x:Name="TotalText" FontSize="16" FontWeight="Bold" HorizontalAlignment="Right" Foreground="{DynamicResource GoodBrush}"/>
+                    <TextBlock x:Name="StatusText" Classes="sub" HorizontalAlignment="Right" TextAlignment="Right" Text="{l:T 'هنوز اسکن نشده است'}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Classes="card" Padding="8" Margin="0,12,0,0">
+            <DockPanel>
+                <Border DockPanel.Dock="Top" Background="{DynamicResource SoftBrush}" CornerRadius="10" Padding="12,7" Margin="4,4,10,8">
+                    <Grid ColumnDefinitions="Auto,Auto,Auto,*">
+                        <l:Icon Kind="clock" Size="17" Brush="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Grid.Column="1" Text="{l:T 'پاک‌سازی خودکار موارد بی‌خطر:'}" VerticalAlignment="Center"
+                                   ToolTip.Tip="{l:T 'یک تایمر کاربری systemd ساخته می‌شود که ساعت ۱۳ همین برنامه را بدون پنجره اجرا می‌کند و فقط سراغ فایل‌های خودتان می‌رود. اگر فایل برنامه را جابه‌جا کردید، دوباره تنظیمش کنید.'}"/>
+                        <ComboBox x:Name="ScheduleBox" Grid.Column="2" Width="124" Margin="10,0,0,0" SelectionChanged="Schedule_Changed">
+                            <ComboBoxItem Content="{l:T 'خاموش'}" Tag=""/>
+                            <ComboBoxItem Content="{l:T 'هر روز'}" Tag="DAILY"/>
+                            <ComboBoxItem Content="{l:T 'هر هفته'}" Tag="WEEKLY"/>
+                            <ComboBoxItem Content="{l:T 'هر ماه'}" Tag="MONTHLY"/>
+                        </ComboBox>
+                        <TextBlock x:Name="ScheduleText" Grid.Column="3" Classes="sub one" VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12" Margin="12,0,0,0"/>
+                    </Grid>
+                </Border>
+                <ListBox x:Name="RuleList">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="34,*,Auto,Auto,120">
+                                <CheckBox IsChecked="{Binding Checked, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Margin="0,0,14,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Desc}" Classes="sub" FontSize="12"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{Binding AdminText}" Foreground="{DynamicResource SubBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <Border Grid.Column="3" Classes="badge">
+                                    <TextBlock Text="{Binding RiskText}" Foreground="{Binding RiskBrush}" FontSize="11.5" FontWeight="Bold"/>
+                                </Border>
+                                <StackPanel Grid.Column="4" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SizeText}" FontWeight="Bold" FontSize="14" Classes="num"/>
+                                    <TextBlock Text="{Binding Status}" Classes="sub one" FontSize="11" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

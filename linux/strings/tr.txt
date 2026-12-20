@@ -1,0 +1,101 @@
+Disk alanını analiz etmek, gereksiz dosyaları temizlemek, önbellekleri başka bir sürücüye taşımak ve sistemi bakımlı tutmak için taşınabilir bir Linux aracı.
+Dosya yöneticisinde aç
+Dosya yöneticisinde göster
+Çöp kutusuna taşı
+Boyuta göre sıralanmış APT veya DNF, Snap ve Flatpak programları. "Kaldır", sistemin kendi paket aracını kullanır ve önce başka nelerin kaldırılacağını gösterir.
+Program bulunamadı.
+Fiziksel diskler hakkında bilgi yok.
+Oturumun daha hızlı açılması için gerekmeyenleri kapatın. Hiçbir şey silinmez ve istediğiniz zaman yeniden açabilirsiniz.
+Otomatik başlayacak program yok.
+Bu uygulamayı saat 13:00'te penceresiz çalıştıran ve yalnızca kendi dosyalarınıza dokunan bir systemd kullanıcı zamanlayıcısı oluşturulur. Uygulama dosyasını taşırsanız bunu yeniden ayarlayın.
+Uygulama arka planda kalır; bir sürücüde yer azalırsa, boş alan aniden düşerse veya çok fazla gereksiz dosya birikirse haber verir.
+Oturum açınca başlat
+En çok yeri genellikle Docker imajları ve derleme önbelleği kaplar. Volume'lara dokunulmaz.
+İçeriği tamamen aynı olan dosyaları bulur. Her gruptan en az bir kopya her zaman saklanır, silinenler çöp kutusuna gider.
+Sistem klasörleri, ev dizinindeki gizli klasörler, node_modules ve .git taranmaz
+Seçilenleri çöp kutusuna taşı
+Klasör hedef sürücüye kopyalanır, özgünüyle karşılaştırılır ve eski yolda bir sembolik bağlantı bırakılır; böylece programlar değişmeden çalışır. Her taşıma geri alınabilir.
+Linux dosya sistemi (ext4 veya Btrfs gibi) kullanan başka bir sürücü bağlı değil. NTFS ve exFAT sürücüler bunun için uygun değildir.
+Temizlenen dosyalar çöp kutusuna gider. Çöp kutusu boşaltılana kadar yer açılmaz. Geçici dosyalar ve sistem dosyaları doğrudan silinir.
+Parolanız gerekir
+/tmp ve /var/tmp içindeki, üç günden uzun süredir dokunulmamış kendi dosyalarınız
+Dosya yöneticisindeki önizlemeler; otomatik olarak yeniden oluşturulur
+Firefox önbelleği
+Chromium / Edge / Brave önbelleği
+Mesa ve NVIDIA gölgelendirici önbelleği
+İndirilmiş APT paketleri
+Zaten kurulu olan paketlerin kurulum dosyaları
+İndirilmiş DNF paketleri
+Eski systemd günlükleri
+7 günden eski journal kayıtları
+Eski sistem günlükleri
+/var/log içindeki 7 günden eski arşivlenmiş kopyalar
+/var/crash raporları ve systemd çekirdek dökümleri
+Çöp kutusu (tüm sürücüler)
+Flatpak uygulama önbellekleri
+Her Flatpak uygulamasının önbellek klasörü; uygulamalar kapalıyken yapılması daha iyidir
+Go önbelleği
+Ara derleme çıktıları; sonraki derleme daha yavaş olur
+Cargo önbelleği
+İndirilmiş Rust crate'leri; gerektiğinde yeniden indirilir
+Eski Snap sürümleri
+Snap uygulamalarının devre dışı sürümleri; kaldırıldıktan sonra önceki sürüme dönülemez
+En yüksek performans
+Dengeli
+Güç tasarrufu
+SSD sürücülerini iyileştir (TRIM)
+Yazma hızının korunması için SSD'ye hangi bölümlerin boş olduğunu bildirir
+Kullanılmayan paketleri kaldır
+Artık hiçbir programın gerektirmediği bağımlılıklar ve eski çekirdekler
+Kullanılmayan Flatpak çalışma ortamlarını kaldır
+Artık hiçbir uygulamanın kullanmadığı çalışma ortamları
+Açılışı ne yavaşlatıyor?
+Her hizmetin başlama süresini en yavaştan başlayarak gösterir; hiçbir şeyi değiştirmez
+Başarısız hizmetler
+Hata vererek duran sistem hizmetleri; hiçbir şeyi değiştirmez
+Disk aracını aç
+Masaüstünün bölümler ve disk testleri için kendi aracı
+Sistem izleyicisini aç
+Masaüstünün programları görmek ve kapatmak için kendi aracı
+Go modülleri
+İndirilmiş Go modülleri
+HuggingFace modelleri
+İndirilmiş modeller ve veri kümeleri
+Sanal makine diskleri
+Hedefe yazılamıyor:\n
+Hedef dosya sistemi Linux izinlerini ve bağlantılarını korumuyor (örneğin NTFS veya exFAT). ext4, Btrfs veya XFS kullanan bir sürücü seçin.
+Kopya özgünüyle karşılaştırılıyor…
+Kopya özgününden farklı; klasör bu sırada değişmiş olabilir:␣␣
+Eski yolda bağlantı oluşturuluyor…
+Eski kopyanın bir kısmı silinemedi; kendiniz silin:␣␣
+Bağlantının hedefi bulunamadı.
+Kopyalama tamamlanamadı:␣
+Bu klasörde dışarıyı gösteren ve taşıma sonrasında bozulacak göreli bir bağlantı var:␣␣
+Uygulama arka planda kalır ve sürücülerinizi izler. Pencereyi açmak için DiskPilot'u yeniden başlatın veya simgesini kullanın.
+Hayır
+Evet
+Tamam
+Sistem dosyaları için gerektiğinde parolanızı sistemin kendisi sorar.
+pkexec bulunamadı, bu yüzden sistem öğeleri kullanılamıyor.
+Bu dosya çöp kutusuna taşınsın mı?\n\n
+Bu programı kaldırmak sistemin hayati parçalarını da kaldırır, bu yüzden DiskPilot bunu yapmaz:\n\n
+Bu program kaldırılsın mı?\n\n
+\n\nOnunla birlikte şu paketler de kaldırılır:\n
+Sistem parolası verilmediği için yapılmadı.
+Program kaldırılmadı; ayrıntılar sayfanın altındaki çıktıda.
+Program kaldırılmadı:\n
+"En yüksek performans" işlemciyi daha hızlı tutar; "Güç tasarrufu" pilin daha uzun dayanmasını sağlar.
+Bu sistemde güç profili yok (power-profiles-daemon hizmeti bulunamadı).
+\n\nŞu paketler kaldırılacak:\n
+Zamanlama kaydedilemedi. Bu özellik systemd gerektirir.
+␣kategori temizlenecek. Kendi dosyalarınız çöp kutusuna gider; geçici dosyalar ve sistem dosyaları kalıcı olarak silinir.
+Sistem dosyaları siliniyor…
+parola verilmediği için sistem öğeleri temizlenmedi
+Bu programlar açık olduğu için önbelleklerine dokunulmadı. Kapatıp yeniden temizleyin:\n\n
+Ev dizini
+Sistem sürücüsü neredeyse dolu
+Sistem sürücüsü —␣
+) çöp kutusuna taşınsın mı?
+) kalıcı olarak silinsin mi?\n\nBu klasörler bağımlılıklar yeniden kurularak veya derlenerek tekrar oluşturulur, ancak çöp kutusuna gitmezler.
+␣çöp kutusuna taşındı
+Bu klasörü taşımak güvenli değil. Ana ayar klasörleri dışında yalnızca kendi ev dizininizdeki klasörler taşınabilir.

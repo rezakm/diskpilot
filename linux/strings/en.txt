@@ -1,0 +1,101 @@
+A portable Linux tool to analyze disk space, clean up junk files, move caches to another drive and keep the system in shape.
+Open in file manager
+Show in file manager
+Move to trash
+APT or DNF, Snap and Flatpak programs ordered by size. "Uninstall" uses the system's own package tool and first shows what else would be removed.
+No programs found.
+No information about physical disks is available.
+Turn off anything you don't need so logging in gets faster. Nothing is deleted and you can turn it back on at any time.
+No programs are set to start automatically.
+A systemd user timer is created that runs this app without a window at 13:00 and only touches your own files. If you move the app file, set this again.
+The app stays in the background and lets you know if a drive runs low, free space drops suddenly or a lot of junk piles up.
+Start when I log in
+Docker images and build cache usually take the most space. Volumes are not touched.
+Finds files whose content is exactly the same. At least one copy of each group is always kept, and deleted files go to the trash.
+System folders, hidden folders in your home, node_modules and .git are not searched
+Move selected files to trash
+The folder is copied to the target drive and compared with the original, and a symbolic link is left at the old path, so programs keep working unchanged. Every move can be undone.
+No other drive with a Linux file system (such as ext4 or Btrfs) is connected. NTFS and exFAT drives are not suitable for this.
+Cleaned files go to the trash. No space is freed until the trash is emptied. Temporary and system files are deleted directly.
+Needs your password
+Your own files in /tmp and /var/tmp that have not been touched for more than three days
+File previews in the file manager; created again automatically
+Firefox cache
+Chromium / Edge / Brave cache
+Mesa and NVIDIA shader cache
+Downloaded APT packages
+Installation files of packages that are already installed
+Downloaded DNF packages
+Old systemd journals
+Journal entries older than 7 days
+Old system logs
+Archived copies in /var/log that are more than 7 days old
+Reports in /var/crash and systemd core dumps
+Trash (all drives)
+Flatpak app caches
+The cache folder of every Flatpak app; better done with the apps closed
+Go cache
+Intermediate compiler output; the next build is slower
+Cargo cache
+Downloaded Rust crates; downloaded again when needed
+Old Snap revisions
+Disabled revisions of Snap apps; after removal you cannot go back to the previous version
+Highest performance
+Balanced
+Power saver
+Optimize (TRIM) SSD drives
+Tells the SSD which parts are empty so writing stays fast
+Remove unused packages
+Dependencies and old kernels that no program needs any more
+Remove unused Flatpak runtimes
+Runtimes that no app uses any more
+What slows down startup?
+Shows how long each service took to start, slowest first; changes nothing
+Failed services
+System services that stopped with an error; changes nothing
+Open the disk utility
+The desktop's own tool for partitions and disk tests
+Open the system monitor
+The desktop's own tool to see and close programs
+Go modules
+Downloaded Go modules
+HuggingFace models
+Downloaded models and datasets
+Virtual machine disks
+Cannot write to the target:\n
+The target file system does not keep Linux permissions and links (for example NTFS or exFAT). Choose a drive with ext4, Btrfs or XFS.
+Comparing the copy with the original…
+The copy differs from the original; the folder may have changed in the meantime:␣␣
+Creating a link at the old path…
+Part of the old copy was not deleted; remove it yourself:␣␣
+The link target was not found.
+Copying did not finish:␣
+This folder contains a relative link to something outside it, which would break after the move:␣␣
+The app stays in the background and watches your drives. To open the window, start DiskPilot again or use its icon.
+No
+Yes
+OK
+For system files, the system itself asks for your password when it is needed.
+pkexec was not found, so system items are not available.
+Move this file to the trash?\n\n
+Removing this program would also remove vital parts of the system, so DiskPilot will not do it:\n\n
+Uninstall this program?\n\n
+\n\nThese packages would be removed with it:\n
+Not done, because the system password was not given.
+The program was not removed; see the output at the bottom of the page.
+The program was not removed:\n
+"Highest performance" keeps the processor faster; "Power saver" makes the battery last longer.
+This system has no power profiles (the power-profiles-daemon service was not found).
+\n\nThese packages will be removed:\n
+The schedule could not be saved. This feature needs systemd.
+␣categories will be cleaned. Your own files go to the trash; temporary and system files are deleted for good.
+Deleting system files…
+system items were not cleaned without the password
+These programs were open, so their cache was left alone. Close them and clean again:\n\n
+Home folder
+The system drive is almost full
+System drive —␣
+) to the trash?
+) — delete permanently?\n\nThese folders are recreated by reinstalling dependencies or rebuilding, but they do not go to the trash.
+␣moved to the trash
+Moving this folder is not safe. Only folders inside your own home can be moved, except the main settings folders.

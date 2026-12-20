@@ -2,7 +2,7 @@
 bin/
 obj/
 dist/
-setup/out/
+out/
 
 # IDE and user files
 .vs/

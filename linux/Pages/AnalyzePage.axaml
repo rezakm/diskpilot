@@ -1,0 +1,116 @@
+<UserControl x:Class="DiskPilot.Pages.AnalyzePage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DiskPilot">
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <StackPanel>
+            <TextBlock Text="{l:T 'تحلیل فضا'}" Classes="h1"/>
+            <TextBlock Text="{l:T 'اسکن چندنخی کل درایو؛ ببینید چه چیزی فضا را گرفته و چه چیزی اخیراً بزرگ شده است'}" Classes="sub" Margin="0,4,0,14"/>
+        </StackPanel>
+
+        <!-- toolbar -->
+        <Border Grid.Row="1" Classes="card" Padding="12">
+            <StackPanel>
+                <WrapPanel>
+                    <ComboBox x:Name="DriveBox" Width="170" Margin="0,2,8,2" SelectionChanged="Drive_Changed"/>
+                    <Button Content="{l:T 'انتخاب پوشه…'}" Classes="btn" Margin="0,2,14,2" VerticalAlignment="Center" Click="PickFolder_Click"/>
+                    <TextBlock Text="{l:T 'بازهٔ «رشد اخیر»:'}" Classes="sub" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="DaysBox" Width="104" Margin="0,2,14,2" SelectedIndex="1">
+                        <ComboBoxItem Content="{l:T '۷ روز'}" Tag="7"/>
+                        <ComboBoxItem Content="{l:T '۳۰ روز'}" Tag="30"/>
+                        <ComboBoxItem Content="{l:T '۹۰ روز'}" Tag="90"/>
+                        <ComboBoxItem Content="{l:T 'یک سال'}" Tag="365"/>
+                    </ComboBox>
+                    <TextBlock Text="{l:T 'مقایسه با:'}" Classes="sub" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="BaseBox" Width="168" Margin="0,2,14,2" FlowDirection="LeftToRight" SelectionChanged="Base_Changed"
+                              ToolTip.Tip="{l:T 'اسکن قبلی‌ای که اندازهٔ پوشه‌ها با آن مقایسه می‌شود'}"/>
+                    <Button x:Name="ScanBtn" Content="{l:T 'شروع اسکن'}" Classes="btn primary" Margin="0,2,8,2" VerticalAlignment="Center" Click="Scan_Click"/>
+                    <Button x:Name="CancelBtn" Content="{l:T 'لغو'}" Classes="btn" Margin="0,2,0,2" VerticalAlignment="Center" IsVisible="False" Click="Cancel_Click"/>
+                </WrapPanel>
+                <TextBlock x:Name="StatusText" Classes="sub one status" Margin="2,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- view switches, then the current folder on its own line so long paths have room -->
+        <StackPanel Grid.Row="2" Margin="0,12,0,2">
+            <WrapPanel>
+                <Border Classes="seg" Margin="0,0,10,6">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="ViewFolders" Classes="seg" Content="{l:T 'پوشه‌ها'}" IsChecked="True" GroupName="view" IsCheckedChanged="View_Changed"/>
+                        <RadioButton x:Name="ViewFiles" Classes="seg" Content="{l:T 'فایل‌های بزرگ'}" GroupName="view" IsCheckedChanged="View_Changed"/>
+                        <RadioButton x:Name="ViewChanges" Classes="seg" Content="{l:T 'بزرگ‌ترین تغییرها'}" GroupName="view" IsCheckedChanged="View_Changed"
+                                     ToolTip.Tip="{l:T 'پوشه‌هایی که نسبت به اسکن قبلی بیشترین تغییر حجم را داشته‌اند'}"/>
+                        <RadioButton x:Name="ViewMap" Classes="seg" Content="{l:T 'نقشه'}" GroupName="view" IsCheckedChanged="View_Changed"
+                                     ToolTip.Tip="{l:T 'نقشهٔ درختی: مساحت هر مستطیل متناسب با حجم پوشه است؛ برای ورود کلیک کنید'}"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="seg" Margin="0,0,10,6">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="SortSize" Classes="seg" Content="{l:T 'بیشترین حجم'}" IsChecked="True" GroupName="sort" IsCheckedChanged="View_Changed"/>
+                        <RadioButton x:Name="SortRecent" Classes="seg" Content="{l:T 'بیشترین رشد اخیر'}" GroupName="sort" IsCheckedChanged="View_Changed"/>
+                        <RadioButton x:Name="SortDelta" Classes="seg" Content="{l:T 'تغییر از اسکن قبلی'}" GroupName="sort" IsCheckedChanged="View_Changed" IsEnabled="False"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+            <Grid x:Name="CrumbPanel" IsVisible="False" Margin="0,0,0,6" ColumnDefinitions="Auto,*">
+                <Button x:Name="UpBtn" Classes="btn" Padding="9,7" VerticalAlignment="Center" Click="Up_Click" ToolTip.Tip="{l:T 'پوشهٔ بالاتر'}">
+                    <l:Icon Kind="up" Size="14" Brush="{DynamicResource TextBrush}"/>
+                </Button>
+                <TextBlock x:Name="PathText" Grid.Column="1" Classes="sub one ltr" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            </Grid>
+        </StackPanel>
+
+        <Border Grid.Row="3" Classes="card" Padding="8">
+            <Grid>
+                <TextBlock x:Name="EmptyText" Text="{l:T 'یک درایو انتخاب کنید و «شروع اسکن» را بزنید.'}" Classes="sub" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                <l:TreemapView x:Name="Map" IsVisible="False" Margin="4"/>
+
+                <ListBox x:Name="FolderList" DoubleTapped="Folder_DoubleTapped" IsVisible="False">
+                    <ListBox.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="{l:T 'باز کردن در مدیر فایل'}" Click="OpenFolder_Click"/>
+                            <MenuItem Header="{l:T 'کپی مسیر'}" Click="CopyFolder_Click"/>
+                        </ContextMenu>
+                    </ListBox.ContextMenu>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="30,*,180,100,120">
+                                <l:Icon Kind="{Binding Icon}" Size="18" Brush="{Binding IconBrush}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,14,0">
+                                    <TextBlock Text="{Binding Name}" FontSize="13.5" Classes="ltr one"/>
+                                    <TextBlock Text="{Binding Detail}" Classes="sub one" FontSize="11.5"/>
+                                </StackPanel>
+                                <ProgressBar Grid.Column="2" Value="{Binding Percent, Mode=OneWay}" Height="6" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="3" Text="{Binding SizeText}" FontWeight="Bold" Classes="num"/>
+                                <TextBlock Grid.Column="4" Text="{Binding RecentText}" Foreground="{Binding RecentBrush}" FontSize="12.5" Classes="num"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <ListBox x:Name="FileList" IsVisible="False">
+                    <ListBox.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="{l:T 'نمایش در مدیر فایل'}" Click="OpenFile_Click"/>
+                            <MenuItem Header="{l:T 'کپی مسیر'}" Click="CopyFile_Click"/>
+                            <MenuItem Header="{l:T 'انتقال به سطل زباله'}" Click="DeleteFile_Click"/>
+                        </ContextMenu>
+                    </ListBox.ContextMenu>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="30,*,110,100">
+                                <l:Icon Kind="file" Size="18" Brush="{DynamicResource SubBrush}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Margin="0,0,14,0">
+                                    <TextBlock Text="{Binding Name}" FontSize="13.5" Classes="ltr one"/>
+                                    <TextBlock Text="{Binding Folder}" Classes="sub one ltr" FontSize="11.5"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{Binding DateText}" Foreground="{Binding DateBrush}" FontSize="12.5" Classes="num"/>
+                                <TextBlock Grid.Column="3" Text="{Binding SizeText}" FontWeight="Bold" Classes="num"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

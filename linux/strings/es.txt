@@ -1,0 +1,101 @@
+Una herramienta portátil para Linux que analiza el espacio en disco, limpia archivos basura, mueve cachés a otra unidad y mantiene el sistema en forma.
+Abrir en el gestor de archivos
+Mostrar en el gestor de archivos
+Mover a la papelera
+Programas de APT o DNF, Snap y Flatpak ordenados por tamaño. «Desinstalar» usa la herramienta de paquetes del sistema y antes muestra qué más se eliminaría.
+No se encontraron programas.
+No hay información disponible sobre los discos físicos.
+Desactiva lo que no necesites para iniciar sesión más rápido. No se elimina nada y puedes volver a activarlo cuando quieras.
+No hay programas configurados para iniciarse automáticamente.
+Se crea un temporizador de usuario de systemd que ejecuta esta aplicación sin ventana a las 13:00 y solo toca tus propios archivos. Si mueves el archivo de la aplicación, vuelve a configurarlo.
+La aplicación permanece en segundo plano y te avisa si una unidad se queda sin espacio, si el espacio libre baja de golpe o si se acumula mucha basura.
+Iniciar al entrar en la sesión
+Las imágenes y la caché de compilación de Docker suelen ocupar más espacio. Los volúmenes no se tocan.
+Encuentra archivos con contenido exactamente igual. Siempre se conserva al menos una copia de cada grupo y los eliminados van a la papelera.
+No se examinan las carpetas del sistema, las carpetas ocultas de tu carpeta personal, node_modules ni .git
+Mover los seleccionados a la papelera
+La carpeta se copia a la unidad de destino y se compara con la original, y en la ruta anterior queda un enlace simbólico, así que los programas siguen funcionando igual. Todo traslado se puede deshacer.
+No hay otra unidad conectada con un sistema de archivos de Linux (como ext4 o Btrfs). Las unidades NTFS y exFAT no sirven para esto.
+Los archivos eliminados van a la papelera. No se libera espacio hasta vaciarla. Los archivos temporales y del sistema se eliminan directamente.
+Requiere tu contraseña
+Tus archivos en /tmp y /var/tmp que no se han tocado en más de tres días
+Vistas previas del gestor de archivos; se vuelven a crear automáticamente
+Caché de Firefox
+Caché de Chromium / Edge / Brave
+Caché de sombreadores de Mesa y NVIDIA
+Paquetes APT descargados
+Archivos de instalación de paquetes que ya están instalados
+Paquetes DNF descargados
+Registros antiguos de systemd
+Entradas del journal de más de 7 días
+Registros antiguos del sistema
+Copias archivadas en /var/log de más de 7 días
+Informes de /var/crash y volcados de memoria de systemd
+Papelera (todas las unidades)
+Cachés de aplicaciones Flatpak
+La carpeta de caché de cada aplicación Flatpak; mejor con las aplicaciones cerradas
+Caché de Go
+Resultados intermedios de compilación; la próxima compilación será más lenta
+Caché de Cargo
+Crates de Rust descargados; se vuelven a descargar cuando hacen falta
+Revisiones antiguas de Snap
+Revisiones desactivadas de aplicaciones Snap; tras eliminarlas no se puede volver a la versión anterior
+Máximo rendimiento
+Equilibrado
+Ahorro de energía
+Optimizar (TRIM) unidades SSD
+Indica al SSD qué partes están vacías para que la escritura siga siendo rápida
+Eliminar paquetes sin uso
+Dependencias y kernels antiguos que ya ningún programa necesita
+Eliminar entornos de Flatpak sin uso
+Entornos que ya ninguna aplicación utiliza
+¿Qué ralentiza el arranque?
+Muestra cuánto tardó en iniciarse cada servicio, del más lento al más rápido; no cambia nada
+Servicios con errores
+Servicios del sistema que se detuvieron con un error; no cambia nada
+Abrir la utilidad de discos
+La herramienta del escritorio para particiones y pruebas de disco
+Abrir el monitor del sistema
+La herramienta del escritorio para ver y cerrar programas
+Módulos de Go
+Módulos de Go descargados
+Modelos de HuggingFace
+Modelos y conjuntos de datos descargados
+Discos de máquinas virtuales
+No se puede escribir en el destino:\n
+El sistema de archivos de destino no conserva los permisos y enlaces de Linux (por ejemplo NTFS o exFAT). Elige una unidad con ext4, Btrfs o XFS.
+Comparando la copia con el original…
+La copia difiere del original; puede que la carpeta haya cambiado mientras tanto:␣␣
+Creando un enlace en la ruta anterior…
+Parte de la copia antigua no se eliminó; bórrala tú mismo:␣␣
+No se encontró el destino del enlace.
+La copia no terminó:␣
+Esta carpeta contiene un enlace relativo hacia fuera que se rompería tras el traslado:␣␣
+La aplicación permanece en segundo plano y vigila tus unidades. Para abrir la ventana, inicia DiskPilot de nuevo o usa su icono.
+No
+Sí
+Aceptar
+Para los archivos del sistema, el propio sistema te pide la contraseña cuando hace falta.
+No se encontró pkexec, así que los elementos del sistema no están disponibles.
+¿Mover este archivo a la papelera?\n\n
+Eliminar este programa también eliminaría partes vitales del sistema, así que DiskPilot no lo hará:\n\n
+¿Desinstalar este programa?\n\n
+\n\nEstos paquetes se eliminarían con él:\n
+No se hizo porque no se introdujo la contraseña del sistema.
+El programa no se eliminó; consulta los detalles al final de la página.
+El programa no se eliminó:\n
+«Máximo rendimiento» mantiene el procesador más rápido; «Ahorro de energía» alarga la batería.
+Este sistema no tiene perfiles de energía (no se encontró el servicio power-profiles-daemon).
+\n\nSe eliminarán estos paquetes:\n
+No se pudo guardar la programación. Esta función necesita systemd.
+␣categorías se limpiarán. Tus archivos van a la papelera; los temporales y del sistema se eliminan definitivamente.
+Eliminando archivos del sistema…
+los elementos del sistema no se limpiaron sin la contraseña
+Estos programas estaban abiertos, así que su caché no se tocó. Ciérralos y vuelve a limpiar:\n\n
+Carpeta personal
+La unidad del sistema está casi llena
+Unidad del sistema —␣
+) a la papelera?
+) ¿eliminar definitivamente?\n\nEstas carpetas se vuelven a crear al reinstalar dependencias o compilar, pero no van a la papelera.
+␣movidos a la papelera
+Mover esta carpeta no es seguro. Solo se pueden mover carpetas de tu carpeta personal, salvo las principales de configuración.
