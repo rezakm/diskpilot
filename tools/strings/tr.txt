@@ -1,0 +1,381 @@
+DiskPilot Hakkında
+Disk alanını analiz etmek, gereksiz dosyaları temizlemek, önbellekleri başka bir sürücüye taşımak ve Windows performansını artırmak için taşınabilir bir araç.
+Tasarım ve geliştirme:
+Geliştiriciye geri bildirim gönder
+E-posta uygulamanız hazır bir iletiyle açılır. Önerinizi, hata bildiriminizi veya görüşünüzü yazın.
+Başka bir dile çeviri için şablon dosyası oluştur
+Uygulamanın yanındaki lang klasöründe bir metin dosyası oluşturulur; çevirin, yeni dil listede görünsün
+Kapat
+Disk alanı ve performans
+Yönetici olarak çalıştır
+Hakkında ve geri bildirim
+Uygulama dili
+Pano
+Alan analizi
+Temizlik
+Başka sürücüye taşı
+Performans
+Tüm sürücünün çok iş parçacıklı taraması: neyin yer kapladığını ve son zamanlarda neyin büyüdüğünü görün
+«Son büyüme» aralığı:
+7 gün
+30 gün
+90 gün
+Bir yıl
+Taramayı başlat
+İptal
+Klasörler
+Büyük dosyalar
+Üst klasör
+En büyük boyut
+En çok son büyüme
+Bir sürücü seçin ve «Taramayı başlat»a basın.
+Explorer'da aç
+Yolu kopyala
+Explorer'da göster
+Geri Dönüşüm Kutusu'na taşı
+Bellek, başlangıç programları, güç planı ve bakım araçları
+RAM belleği
+Belleği boşalt
+Güç planı
+High / Ultimate Performance planı işlemciyi en yüksek hızda tutar.
+Etkinleştir
+Ultimate Performance ekle
+Bakım araçları
+Çalıştır
+Başlangıç programları
+Windows'un daha hızlı açılması için gerek duymadıklarınızı kapatın. Hiçbir şey silinmez, istediğiniz zaman yeniden açabilirsiniz.
+«Güvenli» öğeler otomatik olarak yeniden oluşturulur. «Dikkat» öğeleri sisteme zarar vermez, ancak yeniden indirilmeleri veya oluşturulmaları gerekir.
+Gereksiz dosyaları tara
+Seçilenleri temizle
+Güvenli olanları seç
+Hiçbiri
+Henüz taranmadı
+Sürücüler ve sistem bir bakışta
+Sistem sürücüsünün tam analizi
+İşlemci
+Kısayollar
+Önbellekleri başka sürücüye taşı
+Performans araçları
+Sürücüler
+Klasör hedef sürücüye taşınır ve eski yolda bir junction bırakılır; böylece tüm programlar değişiklik olmadan çalışmaya devam eder. Varsa aracın ortam değişkeni de ayarlanır. Her taşıma geri alınabilir.
+Hedef sürücü:
+Klasör:
+Ortam değişkenini ayarla
+Klasör ekle
+Listeye istediğiniz bir klasörü ekleyin
+Yenile
+Taşı
+Geri yükle
+İşlem günlüğü burada görünür.
+Sürüm␣
+Bu bilgisayarda e-posta uygulaması bulunamadı.\nE-postayı kendiniz gönderebilmeniz için geliştiricinin adresi panoya kopyalansın mı?
+Şablon dosyası oluşturulamadı:\n
+Beklenmeyen hata:\n
+Yönetici erişimi etkin
+Tüm özellikler kullanılabilir.
+Standart kullanıcı modu
+Sistem dosyalarını temizlemek ve bazı araçlar için yönetici erişimi gerekir.
+Güvenli
+Dikkat
+Yönetici gerekli
+Kullanıcı geçici dosyaları
+Kullanıcının Temp klasörü; yalnızca bir günden eski dosyalar
+Windows geçici dosyaları
+C:\Windows\Temp; yalnızca bir günden eski dosyalar
+İndirilmiş Windows Update dosyaları
+Zaten yüklenmiş güncelleme paketleri
+Delivery Optimization önbelleği
+Windows güncelleme paylaşım önbelleği
+Kilitlenme dökümleri ve hata raporları
+Bellek dökümleri, minidump'lar ve WER raporları
+Eski Windows günlükleri
+7 günden eski CBS ve DISM günlükleri
+Küçük resim önbelleği
+thumbcache ve iconcache; Windows yeniden oluşturur
+Google Chrome önbelleği
+Yalnızca önbellek; geçmiş, parolalar ve yer imlerine dokunulmaz
+Microsoft Edge önbelleği
+Yalnızca tarayıcı önbelleği
+Brave / Firefox önbelleği
+Uygulama önbellekleri (VS Code, Cursor, Discord, Slack…)
+Electron uygulamalarının önbellek ve günlükleri; ayarlar ve eklentiler kalır
+CapCut önbelleği
+Video düzenleyici önbelleği; projelere dokunulmaz
+Grafik gölgelendirici önbelleği
+DirectX / NVIDIA / AMD gölgelendirici önbelleği
+Geri Dönüşüm Kutusu (tüm sürücüler)
+Kendi sildiğiniz dosyalar kalıcı olarak silinir
+npm önbelleği
+Paketler bir sonraki kurulumda yeniden indirilir
+Yarn önbelleği
+pip önbelleği
+İndirilmiş Python wheel dosyaları
+uv önbelleği
+uv Python paket önbelleği; gerektiğinde yeniden indirilir
+Gradle önbelleği
+Gradle bağımlılıkları ve dağıtımları; bir sonraki derleme daha yavaş olur
+NuGet önbelleği
+.NET paketleri; bir sonraki geri yüklemede yeniden indirilir
+Android emülatör anlık görüntüleri
+Emülatörler kalır, ancak bir sonraki sefer sıfırdan açılır
+Tamamlanmamış IDM indirmeleri
+Yarım kalan indirmeler kaybolur ve baştan başlamaları gerekir
+Silinecek bir şey yok
+␣dosya
+Kullanıcı
+Tüm kullanıcılar
+Tüm kullanıcılar (32 bit)
+Başlangıç klasörü
+Ortak Başlangıç klasörü
+Geçerli boyut:␣
+Dizin silinir ve otomatik olarak yeniden oluşturulur; arama birkaç saat boyunca daha yavaş olur
+Windows Arama dizinini yeniden oluştur
+DNS önbelleğini temizle
+Sitelerin yavaş açılmasını veya açılmamasını giderir
+Sistem sürücüsünü iyileştir / TRIM
+SSD için TRIM, HDD için birleştirme
+Eski Windows bileşenlerini temizle (WinSxS)
+Eski güncelleme sürümlerini kaldırır; birkaç dakika sürer
+Hazırda bekletmeyi kapat
+hiberfil.sys silinir (birkaç gigabayt)
+Geri yükleme noktalarının alanını göster
+Sistem Geri Yükleme'nin kullandığı gizli alan
+Geri yükleme noktası alanını %3 ile sınırla
+Eski geri yükleme noktaları silinir ve gizli alan boşalır
+Windows Disk Temizleme'yi aç
+Sistem dosyaları için Windows'un yerleşik aracı
+Görsel efekt ayarları
+Yavaş bilgisayarlar için: Adjust for best performance
+İşleniyor…
+Mevcut değil
+Taşındı:␣␣
+Ana sürücüde
+uv Python paket önbelleği
+Node.js paket önbelleği
+Yarn paket önbelleği
+pnpm deposu
+Bağımlılık önbelleği, daemon ve wrapper
+Maven deposu
+NuGet paketleri
+Cargo kayıt defteri
+İndirilmiş Rust crate'leri
+Android emülatörleri (AVD)
+Emülatör imajları ve verileri
+Platformlar, build-tools ve sistem imajları
+Playwright tarayıcıları
+Test için Chromium / Firefox / WebKit
+.cache klasörü
+HuggingFace modelleri ve diğer araçların önbellekleri
+İndirilmiş dil modelleri
+Conda paketleri
+conda paket önbelleği
+IDM geçici klasörü
+İndirilmekte olan dosyalar
+CapCut verileri
+CapCut önbelleği ve projeleri
+Kaynak klasör mevcut değil.
+Bu klasör zaten taşınmış.
+Hedef başka bir sürücüde olmalıdır.
+Hedef klasör boş değil:␣␣
+Hedef sürücü NTFS olmalıdır.
+Hedef sürücüde yeterli boş alan yok.
+Önceki yarım kalmış bir taşıma bulundu:␣␣
+Klasör kullanımda. Onu kullanan programları kapatıp yeniden deneyin.\n
+Kopyalanıyor:␣␣
+Kopyalama tamamlanamadı (robocopy kodu␣
+Eski yolda junction oluşturuluyor…
+Eski kopya siliniyor…
+Ortam değişkeni␣
+␣ayarlandı.
+Taşıma: “
+” tamamlandı.
+Bu klasör taşınmamış.
+Junction hedefi bulunamadı.
+Geri yükleme için ana sürücüde yeterli boş alan yok.
+Geri yükleniyor:␣␣
+Geri yükleme tamamlanamadı (robocopy kodu␣
+Geri yükleme: “
+Junction oluşturulamadı:␣
+Taranıyor:␣
+Tarama başarısız oldu:\n
+Tarama iptal edildi.
+␣klasör
+␣saniye
+Sınırlı erişim ·␣
+[Bu klasördeki dosyalar]
+Bu dosya Geri Dönüşüm Kutusu'na taşınsın mı?\n\n
+Silinemedi:\n
+Bellek boşaltılıyor…
+␣boşaltıldı
+Değişiklik uygulanamadı:\n
+Bu araç yönetici erişimi gerektirir. Kenar çubuğundaki «Yönetici olarak çalıştır» düğmesini kullanın.
+Başka bir araç hâlâ çalışıyor; lütfen biraz bekleyin.
+» çalıştırılsın mı?\n
+Taranıyor…
+Denetleniyor…
+,␣
+␣kategoride silinecek. Bu işlem geri alınamaz.
+\n\nSeçilen «Dikkat» öğeleri:\n
+\n\nDevam edilsin mi?
+Siliniyor…
+Siliniyor:␣
+␣kullanımdaki dosya atlandı
+␣seçildi
+Silinebilir toplam:␣
+Dahili disk
+Çıkarılabilir
+Ağ
+Optik
+Sürücü
+Boş:␣
+Toplam:␣
+Sürücü␣
+␣neredeyse dolu
+Yalnızca␣
+␣boş alan kaldı. Gereksiz dosyaları bulmak için bir tarama yapın.
+␣boş alan
+% dolu (toplam␣
+)
+␣mantıksal çekirdek
+Hedef yol geçerli değil.
+«{0}» ({1}) şuradan:\n{2}\nşuraya taşınsın mı:\n{3}\n\nDevam etmeden önce bu klasörü kullanan programları kapatın.
+«{0}» özgün yoluna geri yüklensin mi?\n{1}
+Hata:␣
+Başka bir sürücüye taşımak istediğiniz klasör
+Bu klasörü taşımak güvenli değil (sistem klasörü veya profil kökü).
+Özel klasör
+Yinelenen dosyalar
+Karşılaştır:
+Klasör boyutlarının karşılaştırıldığı önceki tarama
+En büyük değişiklikler
+Önceki taramadan bu yana boyutu en çok değişen klasörler
+Önceki taramaya göre değişim
+Otomatik izleme ve uyarılar
+Uygulama saatin yanında kalır ve bir sürücüde yer azaldığında, boş alan aniden düştüğünde veya çok fazla gereksiz dosya biriktiğinde sizi uyarır.
+Arka planda izleme
+Windows ile başlat
+Boş alan şunun altına düşünce uyar:
+Şimdi denetle
+İçeriği bayt bayt aynı olan dosyalar bulunur. Her gruptan en az bir kopya her zaman korunur ve silinenler Geri Dönüşüm Kutusu'na gider.
+Klasör seç…
+En küçük boyut:
+Yinelenenleri bul
+Sistem ve program klasörlerini atla
+Windows, Program Files, ProgramData, AppData, node_modules ve .git denetlenmez
+Otomatik seç (en eskiyi koru)
+Seçilenleri Geri Dönüşüm Kutusu'na taşı
+Bir sürücü veya klasör seçin ve aramayı başlatın.
+DiskPilot'u aç
+Çıkış
+Uygulama arka planda çalışmaya devam eder ve sürücülerinizi izler. Çıkmak için bu simgeye sağ tıklayın.
+: yalnızca␣
+␣boş alan kaldı
+Sürücü␣
+␣boş alanı son 24 saatte␣
+␣azaldı
+␣güvenli gereksiz dosya temizlenebilir
+Windows Arama dizini␣
+␣yer kaplıyor; «Performans» sayfasından yeniden oluşturun
+Önce:␣
+Şimdi:␣
+Henüz karşılaştırılacak önceki bir tarama yok. Bir sonraki taramadan itibaren değişiklikler burada gösterilir.
+Seçilen taramaya göre kayda değer bir değişiklik görülmedi.
+Her şey yolunda; uyarı yok.
+Yinelenen dosyaları aramak istediğiniz klasör
+Aranıyor…
+Arama başarısız oldu:\n
+Arama iptal edildi.
+␣yinelenen grup ·␣
+Yinelenen dosya bulunamadı.
+␣aynı dosya ×␣
+Boşaltılabilir:␣
+Dosyalar listeleniyor:␣
+Hızlı karşılaştırma:␣
+Tam içerik karşılaştırması:␣
+␣dosya (
+) Geri Dönüşüm Kutusu'na taşınsın mı?
+\n\n␣
+␣grupta tüm kopyalar seçilmişti; en eski kopya korunur.
+␣dosya silinemedi
+Proje temizliği
+Yüklü programlar
+Harita
+Ağaç haritası: her dikdörtgenin alanı klasörün boyutuyla orantılıdır; içine girmek için tıklayın
+Programlar diskteki gerçek boyutlarına göre sıralanır. «Kaldır», programın kendi kaldırıcısını çalıştırır.
+Kaldır
+Disk sağlığı
+Sıcaklık
+Çalışma süresi
+Kalan SSD ömrü
+Güvenli öğelerin otomatik temizliği:
+Bu uygulamayı saat 13:00'te penceresiz çalıştıran bir Windows zamanlanmış görevi oluşturulur. Uygulama dosyasını taşırsanız bunu yeniden ayarlayın.
+Kapalı
+Her gün
+Her hafta
+Her ay
+Projelerin bağımlılık ve derleme klasörleri (node_modules, .venv, bin/obj, target, build…); tek bir kurulum veya derleme komutuyla yeniden oluşturulur. Proje koduna dokunulmaz.
+Proje şu süredir değişmedi:
+Tümü
+Bir ay
+Üç ay
+Altı ay
+Projeleri bul
+Tümünü seç
+Seçilen klasörleri sil
+Projelerinizin bulunduğu sürücüyü veya klasörü seçin ve aramayı başlatın.
+Docker ve WSL
+WSL ve Docker sanal diskleri dosya silindiğinde küçülmez; sıkıştırma, boşalan alanı Windows'a geri verir (yönetici gerekir).
+Docker kullanımını göster
+Kullanılmayan Docker imajlarını ve önbelleğini kaldır
+Sıkıştır
+Sağlıklı
+Uyarı
+Sağlıksız
+Bilinmiyor
+␣saat
+Program listesi okunuyor…
+␣program ·␣
+Bu programın kaldırıcısı çalıştırılsın mı?\n\n
+Kaldırıcı başlatılamadı:\n
+Son otomatik çalıştırma:␣
+Zamanlama kaydedilemedi. Windows Görev Zamanlayıcı devre dışı olabilir.
+Projelerinizin bulunduğu klasör
+Bugün değişti
+␣gündür değişmedi
+␣aydır değişmedi
+␣klasör ·␣
+toplam:␣
+Projelerinizde temizlenebilir klasör bulunamadı.
+Hiçbir proje bu kadar eski değil; daha kısa bir süre seçin.
+␣klasör (
+) kalıcı olarak silinsin mi?\n\nBu klasörler bağımlılıklar yeniden kurulduğunda veya proje yeniden derlendiğinde tekrar oluşturulur, ancak Geri Dönüşüm Kutusu'na gitmez.
+␣klasör tam olarak silinemedi
+Kapsayıcısı olmayan tüm imajlar, durdurulmuş kapsayıcılar ve Docker derleme önbelleği kaldırılsın mı?\n\nBirimlere (veritabanları ve kapsayıcı verileri) dokunulmaz. Kaldırılan imajlar gerektiğinde yeniden indirilir.
+Sanal diski sıkıştırmak yönetici erişimi gerektirir. Kenar çubuğundaki «Yönetici olarak çalıştır» düğmesini kullanın.
+Sıkıştırma için WSL ve Docker Desktop kapatılır; çalışan kapsayıcılar ve açık Linux terminalleri kapanır. Devam edilsin mi?\n\n
+Ayarlar ve günlük
+Uygulama görünümü, dosyaların nasıl silineceği, yeni sürümler ve uygulamanın yaptığı işlemlerin listesi
+Görünüm
+Koyu veya açık tema
+Koyu
+Açık
+Geri alınabilir silme
+Temizlenen dosyalar Geri Dönüşüm Kutusu'na gider. Daha yavaştır ve kutu boşaltılana kadar alan açılmaz.
+Güncellemeler
+Yeni sürümü denetle
+Günlük dosyasını aç
+Günlüğü temizle
+İşlem günlüğü
+Henüz bir işlem kaydedilmedi. Yaptığınız her silme, taşıma veya çalıştırdığınız araç burada kaydedilir.
+Yüklü sürüm:␣
+Otomatik temizlik
+Yinelenen dosya
+Proje klasörü
+Dosya silme
+Araç
+Sürüm denetimi henüz yapılandırılmadı; uygulamanın henüz bir yayın sayfası yok.
+Denetim tamamlanamadı. İnternet bağlantınızı kontrol edin.
+Yeni sürüm mevcut:␣
+İndirme sayfasını aç
+En son sürümü kullanıyorsunuz.
+Tüm işlem günlüğü kayıtları silinsin mi?

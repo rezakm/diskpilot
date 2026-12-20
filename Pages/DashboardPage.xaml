@@ -1,0 +1,134 @@
+<UserControl x:Class="DiskPilot.Pages.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DiskPilot">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,10,0">
+            <TextBlock Text="{l:T 'داشبورد'}" Style="{StaticResource H1}"/>
+            <TextBlock Text="{l:T 'وضعیت درایوها و سیستم در یک نگاه'}" Style="{StaticResource Sub}" Margin="0,4,0,18"/>
+
+            <!-- hero -->
+            <Border CornerRadius="16" Padding="24" Background="{StaticResource AccentGradient}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock x:Name="HeroTitle" FontSize="21" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock x:Name="HeroSub" Foreground="#E6FFFFFF" Margin="0,6,0,14" TextWrapping="Wrap"/>
+                        <ProgressBar x:Name="HeroBar" Height="10" Foreground="White" MaxWidth="520" HorizontalAlignment="Left" Width="520"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0,0,0">
+                        <Button Content="{l:T 'اسکن فایل‌های زائد'}" Style="{StaticResource Btn}" Background="White" Foreground="#3B4DB8"
+                                FontWeight="Bold" BorderBrush="Transparent" Padding="22,10" Click="Clean_Click"/>
+                        <Button Content="{l:T 'تحلیل کامل درایو سیستم'}" Style="{StaticResource Btn}" Background="#33FFFFFF" Foreground="White"
+                                BorderBrush="#55FFFFFF" Margin="0,8,0,0" Padding="22,9" Click="AnalyzeSystem_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- stats -->
+            <UniformGrid Columns="3" Margin="-6,14,-6,0">
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="{l:T 'حافظهٔ RAM'}" Style="{StaticResource Sub}"/>
+                        <TextBlock x:Name="RamText" FontSize="20" FontWeight="Bold" Margin="0,6,0,10" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                        <ProgressBar x:Name="RamBar"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="{l:T 'پردازنده'}" Style="{StaticResource Sub}"/>
+                        <TextBlock x:Name="CpuText" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4" TextWrapping="Wrap"
+                                   FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                        <TextBlock x:Name="CpuSub" Style="{StaticResource Sub}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="{l:T 'میان‌بُر'}" Style="{StaticResource Sub}"/>
+                        <Button Content="{l:T 'انتقال کش‌ها به درایو دیگر'}" Style="{StaticResource Btn}" Margin="0,8,0,0" Click="Move_Click"/>
+                        <Button Content="{l:T 'ابزارهای افزایش کارایی'}" Style="{StaticResource Btn}" Margin="0,8,0,0" Click="Boost_Click"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- background monitor -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Icons}" FontSize="16" Foreground="{DynamicResource AccentBrush}"
+                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="{l:T 'پایش خودکار و هشدار'}" Style="{StaticResource H2}"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Sub}" Margin="0,6,0,12"
+                                   Text="{l:T 'برنامه کنار ساعت می‌ماند و اگر درایوی کم‌جا شود، فضای خالی یک‌باره کم شود یا فایل زائد زیادی جمع شود، خبر می‌دهد.'}"/>
+                        <WrapPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,26,6">
+                                <CheckBox x:Name="MonitorSwitch" Style="{StaticResource Switch}" Checked="Monitor_Click" Unchecked="Monitor_Click" VerticalAlignment="Center"/>
+                                <TextBlock Text="{l:T 'پایش در پس‌زمینه'}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,26,6">
+                                <CheckBox x:Name="AutoStartSwitch" Style="{StaticResource Switch}" Checked="AutoStart_Click" Unchecked="AutoStart_Click" VerticalAlignment="Center"/>
+                                <TextBlock Text="{l:T 'اجرا هنگام روشن شدن ویندوز'}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock Text="{l:T 'هشدار وقتی فضای خالی کمتر شد از:'}" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="ThresholdBox" Width="96" Height="32" FlowDirection="LeftToRight" SelectionChanged="Threshold_Changed">
+                                    <ComboBoxItem Content="5 GB" Tag="5"/>
+                                    <ComboBoxItem Content="10 GB" Tag="10"/>
+                                    <ComboBoxItem Content="15 GB" Tag="15"/>
+                                    <ComboBoxItem Content="25 GB" Tag="25"/>
+                                    <ComboBoxItem Content="50 GB" Tag="50"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </WrapPanel>
+                        <TextBlock x:Name="MonitorResult" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+                    </StackPanel>
+                    <Button x:Name="CheckBtn" Grid.Column="1" Content="{l:T 'بررسی همین حالا'}" Style="{StaticResource Btn}" VerticalAlignment="Top" Margin="16,0,0,0" Click="CheckNow_Click"/>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="{l:T 'درایوها'}" Style="{StaticResource H2}" Margin="0,20,0,8"/>
+            <ItemsControl x:Name="Drives" Margin="-6,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="6">
+                            <StackPanel>
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="36" Height="36" CornerRadius="10" Background="#226D8BFF">
+                                            <TextBlock Text="&#xEDA2;" FontFamily="{StaticResource Icons}" FontSize="16" Foreground="{DynamicResource AccentBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                                            <TextBlock Text="{Binding Kind}" Style="{StaticResource Sub}" FontSize="11.5"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding PercentText}" Foreground="{Binding BarBrush}" FontWeight="Bold" FontSize="15"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                                <ProgressBar Value="{Binding Percent, Mode=OneWay}" Foreground="{Binding BarBrush}" Margin="0,14,0,8"/>
+                                <Grid>
+                                    <TextBlock Text="{Binding FreeText}" Style="{StaticResource Sub}"/>
+                                    <TextBlock Text="{Binding TotalText}" Style="{StaticResource Sub}" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Button Content="{l:T 'تحلیل فضا'}" Style="{StaticResource Btn}" Margin="0,12,0,0" Tag="{Binding Root}" Click="Analyze_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,381 @@
+Acerca de DiskPilot
+Una herramienta portátil para analizar el espacio en disco, limpiar archivos basura, mover cachés a otra unidad y mejorar el rendimiento de Windows.
+Diseñado y desarrollado por:
+Enviar comentarios al autor
+Tu aplicación de correo se abre con un mensaje preparado. Escribe tu sugerencia, informe de error u opinión.
+Crear archivo de plantilla para traducir a otro idioma
+Se crea un archivo de texto en la carpeta lang junto a la aplicación; tradúcelo y el nuevo idioma aparecerá en la lista
+Cerrar
+Espacio y rendimiento
+Ejecutar como administrador
+Acerca de y comentarios
+Idioma de la aplicación
+Panel
+Análisis de espacio
+Limpieza
+Mover a otra unidad
+Rendimiento
+Análisis multihilo de toda la unidad: mira qué ocupa espacio y qué ha crecido recientemente
+Periodo de «crecimiento reciente»:
+7 días
+30 días
+90 días
+Un año
+Iniciar análisis
+Cancelar
+Carpetas
+Archivos grandes
+Carpeta superior
+Mayor tamaño
+Mayor crecimiento reciente
+Elige una unidad y pulsa «Iniciar análisis».
+Abrir en el Explorador
+Copiar ruta
+Mostrar en el Explorador
+Mover a la Papelera de reciclaje
+Memoria, programas de inicio, plan de energía y herramientas de mantenimiento
+Memoria RAM
+Liberar memoria
+Plan de energía
+El plan High / Ultimate Performance mantiene el procesador a máxima velocidad.
+Activar
+Añadir Ultimate Performance
+Herramientas de mantenimiento
+Ejecutar
+Programas de inicio
+Desactiva lo que no necesites para que Windows arranque más rápido. No se elimina nada y puedes volver a activarlo cuando quieras.
+Los elementos «Seguro» se vuelven a crear automáticamente. Los de «Precaución» no dañan el sistema, pero habrá que descargarlos o generarlos de nuevo.
+Buscar archivos basura
+Limpiar los seleccionados
+Seleccionar los seguros
+Ninguno
+Aún no se ha analizado
+Unidades y sistema de un vistazo
+Análisis completo de la unidad del sistema
+Procesador
+Accesos directos
+Mover cachés a otra unidad
+Herramientas de rendimiento
+Unidades
+La carpeta se mueve a la unidad de destino y se deja un junction en la ruta anterior, así que todos los programas siguen funcionando sin cambios. Si existe, también se ajusta la variable de entorno de la herramienta. Cada traslado se puede deshacer.
+Unidad de destino:
+Carpeta:
+Ajustar variable de entorno
+Añadir carpeta
+Añadir una carpeta de tu elección a la lista
+Actualizar
+Mover
+Restaurar
+El registro de operaciones aparece aquí.
+Versión␣
+No se encontró ninguna aplicación de correo en este equipo.\n¿Copiar la dirección del autor al portapapeles para enviar el correo tú mismo?
+No se pudo crear el archivo de plantilla:\n
+Error inesperado:\n
+Acceso de administrador activo
+Todas las funciones están disponibles.
+Modo de usuario estándar
+Se necesita acceso de administrador para limpiar archivos del sistema y para algunas herramientas.
+Seguro
+Precaución
+Requiere admin
+Archivos temporales del usuario
+Carpeta Temp del usuario; solo archivos de más de un día
+Archivos temporales de Windows
+C:\Windows\Temp; solo archivos de más de un día
+Archivos descargados de Windows Update
+Paquetes de actualizaciones que ya están instaladas
+Caché de Delivery Optimization
+Caché de uso compartido de actualizaciones de Windows
+Volcados de errores e informes de fallos
+Volcados de memoria, minidumps e informes WER
+Registros antiguos de Windows
+Registros CBS y DISM de más de 7 días
+Caché de miniaturas
+thumbcache e iconcache; Windows los vuelve a crear
+Caché de Google Chrome
+Solo la caché; el historial, las contraseñas y los marcadores no se tocan
+Caché de Microsoft Edge
+Solo la caché del navegador
+Caché de Brave / Firefox
+Cachés de aplicaciones (VS Code, Cursor, Discord, Slack…)
+Cachés y registros de aplicaciones Electron; los ajustes y las extensiones se conservan
+Caché de CapCut
+Caché del editor de vídeo; los proyectos no se tocan
+Caché de sombreadores gráficos
+Caché de sombreadores de DirectX / NVIDIA / AMD
+Papelera de reciclaje (todas las unidades)
+Los archivos que eliminaste tú mismo se borran definitivamente
+Caché de npm
+Los paquetes se descargarán de nuevo en la próxima instalación
+Caché de Yarn
+Caché de pip
+Wheels de Python descargados
+Caché de uv
+Caché de paquetes de Python de uv; se descarga de nuevo cuando hace falta
+Caché de Gradle
+Dependencias y distribuciones de Gradle; la próxima compilación será más lenta
+Caché de NuGet
+Paquetes de .NET; se descargan de nuevo en la próxima restauración
+Instantáneas del emulador de Android
+Los emuladores se conservan, pero la próxima vez arrancan desde cero
+Descargas incompletas de IDM
+Las descargas sin terminar se pierden y deben empezar de nuevo
+Nada que eliminar
+␣archivos
+Usuario
+Todos los usuarios
+Todos los usuarios (32 bits)
+Carpeta de Inicio
+Carpeta de Inicio común
+Tamaño actual:␣
+El índice se elimina y se reconstruye automáticamente; la búsqueda será más lenta durante unas horas
+Reconstruir el índice de búsqueda de Windows
+Vaciar la caché de DNS
+Soluciona la carga lenta o fallida de sitios web
+Optimizar / TRIM de la unidad del sistema
+TRIM para SSD, desfragmentación para HDD
+Limpiar componentes antiguos de Windows (WinSxS)
+Elimina versiones antiguas de actualizaciones; tarda unos minutos
+Desactivar la hibernación
+Se elimina hiberfil.sys (varios gigabytes)
+Mostrar el espacio de los puntos de restauración
+Espacio oculto usado por Restaurar sistema
+Limitar el espacio de puntos de restauración al 3 %
+Se eliminan los puntos de restauración antiguos y se libera espacio oculto
+Abrir el Liberador de espacio de Windows
+La herramienta integrada de Windows para archivos del sistema
+Ajustes de efectos visuales
+Para equipos lentos: Adjust for best performance
+Procesando…
+No existe
+Movido a␣␣
+En la unidad principal
+Caché de paquetes de Python de uv
+Caché de paquetes de Node.js
+Caché de paquetes de Yarn
+Almacén de pnpm
+Caché de dependencias, daemon y wrapper
+Repositorio de Maven
+Paquetes de NuGet
+Registro de Cargo
+Crates de Rust descargados
+Emuladores de Android (AVD)
+Imágenes y datos de los emuladores
+Plataformas, build-tools e imágenes del sistema
+Navegadores de Playwright
+Chromium / Firefox / WebKit para pruebas
+Carpeta .cache
+Modelos de HuggingFace y cachés de otras herramientas
+Modelos de lenguaje descargados
+Paquetes de Conda
+Caché de paquetes de conda
+Carpeta temporal de IDM
+Archivos en descarga
+Datos de CapCut
+Caché y proyectos de CapCut
+La carpeta de origen no existe.
+Esta carpeta ya se ha movido.
+El destino debe estar en otra unidad.
+La carpeta de destino no está vacía:␣␣
+La unidad de destino debe ser NTFS.
+No hay suficiente espacio libre en la unidad de destino.
+Se encontró un traslado anterior sin terminar:␣␣
+La carpeta está en uso. Cierra los programas que la usan e inténtalo de nuevo.\n
+Copiando a␣␣
+La copia no se completó (código de robocopy␣
+Creando un junction en la ruta anterior…
+Eliminando la copia antigua…
+La variable de entorno␣
+␣se ha ajustado.
+Traslado de «
+»: listo.
+Esta carpeta no se ha movido.
+No se encontró el destino del junction.
+No hay suficiente espacio libre en la unidad principal para restaurar.
+Restaurando en␣␣
+La restauración no se completó (código de robocopy␣
+Restauración de «
+No se pudo crear el junction:␣
+Analizando␣
+El análisis falló:\n
+Análisis cancelado.
+␣carpetas
+␣segundos
+Acceso limitado ·␣
+[Archivos de esta carpeta]
+¿Mover este archivo a la Papelera de reciclaje?\n\n
+No se pudo eliminar:\n
+Liberando memoria…
+␣liberados
+No se aplicó el cambio:\n
+Esta herramienta necesita acceso de administrador. Usa el botón «Ejecutar como administrador» de la barra lateral.
+Hay otra herramienta en ejecución; espera un momento.
+» — ¿ejecutar ahora?\n
+Analizando…
+Comprobando…
+␣en␣
+␣categorías se eliminarán. Esta acción no se puede deshacer.
+\n\nElementos de «Precaución» seleccionados:\n
+\n\n¿Continuar?
+Eliminando…
+Eliminando:␣
+␣archivos en uso se omitieron
+␣seleccionados
+Total eliminable:␣
+Disco interno
+Extraíble
+Red
+Óptica
+Unidad
+Libre:␣
+Total:␣
+Unidad␣
+␣está casi llena
+Solo quedan␣
+␣libres. Ejecuta un análisis para encontrar archivos basura.
+␣libres
+% de␣
+␣en uso.
+␣núcleos lógicos
+La ruta de destino no es válida.
+¿Mover «{0}» ({1}) de\n{2}\na\n{3}?\n\nAntes de continuar, cierra los programas que usan esta carpeta.
+¿Restaurar «{0}» a su ruta original?\n{1}
+Error:␣
+La carpeta que quieres mover a otra unidad
+Mover esta carpeta no es seguro (carpeta del sistema o raíz del perfil).
+Carpeta personalizada
+Archivos duplicados
+Comparar con:
+El análisis anterior con el que se comparan los tamaños de las carpetas
+Mayores cambios
+Carpetas cuyo tamaño ha cambiado más desde el análisis anterior
+Cambio desde el análisis anterior
+Supervisión automática y avisos
+La aplicación permanece junto al reloj y te avisa cuando una unidad se queda sin espacio, el espacio libre cae de golpe o se acumulan muchos archivos basura.
+Supervisión en segundo plano
+Iniciar con Windows
+Avisar cuando el espacio libre baje de:
+Comprobar ahora
+Se buscan archivos cuyo contenido es idéntico byte a byte. Siempre se conserva al menos una copia de cada grupo y los eliminados van a la Papelera de reciclaje.
+Elegir carpeta…
+Tamaño mínimo:
+Buscar duplicados
+Omitir carpetas del sistema y de programas
+No se revisan Windows, Program Files, ProgramData, AppData, node_modules ni .git
+Selección automática (conservar el más antiguo)
+Mover los seleccionados a la Papelera
+Elige una unidad o carpeta e inicia la búsqueda.
+Abrir DiskPilot
+Salir
+La aplicación sigue en segundo plano y vigila tus unidades. Haz clic derecho en este icono para salir.
+: solo quedan␣
+␣libres
+El espacio libre de la unidad␣
+␣ha bajado␣
+␣en las últimas 24 horas
+␣de archivos basura seguros se pueden limpiar
+El índice de búsqueda de Windows ocupa␣
+; reconstrúyelo desde la página «Rendimiento»
+Antes:␣
+Ahora:␣
+Aún no hay un análisis anterior con el que comparar. A partir del próximo análisis, los cambios se mostrarán aquí.
+No hay cambios significativos respecto al análisis seleccionado.
+Todo está en orden; no hay avisos.
+La carpeta en la que quieres buscar archivos duplicados
+Buscando…
+La búsqueda falló:\n
+Búsqueda cancelada.
+␣grupos duplicados ·␣
+No se encontraron archivos duplicados.
+␣archivos idénticos ×␣
+Se puede liberar:␣
+Listando archivos:␣
+Comparación rápida:␣
+Comparación completa del contenido:␣
+␣archivos (
+): ¿mover a la Papelera de reciclaje?
+\n\nEn␣
+␣grupos estaban seleccionadas todas las copias; se conserva la más antigua.
+␣archivos no se pudieron eliminar
+Limpieza de proyectos
+Programas instalados
+Mapa
+Mapa de árbol: el área de cada rectángulo es proporcional al tamaño de la carpeta; haz clic para entrar
+Programas ordenados por su tamaño real en disco. «Desinstalar» ejecuta el desinstalador propio del programa.
+Desinstalar
+Salud de los discos
+Temperatura
+Tiempo encendido
+Vida restante del SSD
+Limpieza automática de elementos seguros:
+Se crea una tarea programada de Windows que ejecuta esta aplicación sin ventana a las 13:00. Si mueves el archivo de la aplicación, vuelve a configurarla.
+Desactivada
+Cada día
+Cada semana
+Cada mes
+Carpetas de dependencias y compilación de los proyectos (node_modules, .venv, bin/obj, target, build…) que se vuelven a crear con un comando de instalación o compilación. El código del proyecto no se toca.
+Proyecto sin cambios desde hace:
+Todos
+Un mes
+Tres meses
+Seis meses
+Buscar proyectos
+Seleccionar todo
+Eliminar las carpetas seleccionadas
+Elige la unidad o carpeta donde están tus proyectos e inicia la búsqueda.
+Docker y WSL
+Los discos virtuales de WSL y Docker no se reducen al eliminar archivos; compactarlos devuelve a Windows el espacio liberado (requiere admin).
+Mostrar el uso de Docker
+Eliminar imágenes y caché sin usar de Docker
+Compactar
+Correcto
+Advertencia
+Con fallos
+Desconocido
+␣horas
+Leyendo la lista de programas…
+␣programas ·␣
+¿Ejecutar el desinstalador de este programa?\n\n
+No se pudo iniciar el desinstalador:\n
+Última ejecución automática:␣
+No se pudo guardar la programación. Puede que el Programador de tareas de Windows esté desactivado.
+La carpeta donde están tus proyectos
+Modificado hoy
+␣días sin cambios
+␣meses sin cambios
+␣carpetas ·␣
+de un total de␣
+No se encontraron carpetas que limpiar en tus proyectos.
+Ningún proyecto es tan antiguo; elige un periodo más corto.
+␣carpetas (
+): ¿eliminar definitivamente?\n\nEstas carpetas se vuelven a crear al reinstalar las dependencias o compilar de nuevo, pero no van a la Papelera de reciclaje.
+␣carpetas no se pudieron eliminar por completo
+¿Eliminar todas las imágenes sin contenedor, los contenedores detenidos y la caché de compilación de Docker?\n\nLos volúmenes (bases de datos y datos de contenedores) no se tocan. Las imágenes eliminadas se descargan de nuevo cuando hagan falta.
+Compactar un disco virtual requiere acceso de administrador. Usa el botón «Ejecutar como administrador» de la barra lateral.
+WSL y Docker Desktop se apagan para compactar, así que los contenedores en ejecución y los terminales de Linux abiertos se cerrarán. ¿Continuar?\n\n
+Ajustes y registro
+Aspecto de la aplicación, forma de eliminar archivos, nuevas versiones y lista de lo que ha hecho la aplicación
+Aspecto
+Tema oscuro o claro
+Oscuro
+Claro
+Eliminación reversible
+Los archivos limpiados van a la Papelera de reciclaje. Es más lento y no se libera espacio hasta vaciar la papelera.
+Actualizaciones
+Buscar una versión nueva
+Abrir el archivo de registro
+Borrar el registro
+Registro de operaciones
+Aún no se ha registrado nada. Cada eliminación, traslado o herramienta que ejecutes queda registrado aquí.
+Versión instalada:␣
+Limpieza automática
+Archivo duplicado
+Carpeta de proyecto
+Eliminación de archivo
+Herramienta
+La comprobación de versiones aún no está configurada; la aplicación todavía no tiene página de publicación.
+No se pudo completar la comprobación. Revisa tu conexión a internet.
+Hay una versión nueva disponible:␣
+Abrir la página de descarga
+Tienes la última versión.
+¿Borrar todos los registros de operaciones?

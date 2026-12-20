@@ -1,0 +1,26 @@
+# Build output (release files are published on the GitHub Releases page)
+bin/
+obj/
+dist/
+setup/out/
+
+# IDE and user files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Local shortcuts contain absolute paths of this computer
+*.lnk
+
+# Code-signing material must never be committed
+*.pfx
+*.p12
+*.snk
+*.key
+
+# Windows
+Thumbs.db
+desktop.ini
+*.log

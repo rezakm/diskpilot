@@ -1,0 +1,381 @@
+About DiskPilot
+A portable tool to analyze disk space, clean up junk files, move caches to another drive and boost Windows performance.
+Designed and built by:
+Send feedback to the author
+Your email app opens with a ready-made message. Write your suggestion, bug report or opinion.
+Create a template file to translate into another language
+A text file is created in the lang folder next to the app; translate it and the new language appears in the list
+Close
+Disk space & performance
+Run as administrator
+About & feedback
+App language
+Dashboard
+Space analysis
+Cleanup
+Move to another drive
+Performance
+Multi-threaded scan of the whole drive: see what takes up space and what has grown recently
+"Recent growth" window:
+7 days
+30 days
+90 days
+One year
+Start scan
+Cancel
+Folders
+Large files
+Parent folder
+Largest size
+Most recent growth
+Pick a drive and press "Start scan".
+Open in Explorer
+Copy path
+Show in Explorer
+Move to Recycle Bin
+Memory, startup programs, power plan and maintenance tools
+RAM
+Free up memory
+Power plan
+The High / Ultimate Performance plan keeps the CPU at full speed.
+Activate
+Add Ultimate Performance
+Maintenance tools
+Run
+Startup programs
+Turn off anything you don't need so Windows starts faster. Nothing is deleted and you can turn it back on at any time.
+"Safe" items are recreated automatically. "Caution" items do not harm the system but must be downloaded or built again.
+Scan for junk files
+Clean selected items
+Select safe items
+None
+Not scanned yet
+Drives and system at a glance
+Full analysis of the system drive
+Processor
+Shortcuts
+Move caches to another drive
+Performance tools
+Drives
+The folder is moved to the target drive and a junction is left at the old path, so every program keeps working unchanged. Where one exists, the tool's environment variable is set too. Every move can be undone.
+Target drive:
+Folder:
+Set environment variable
+Add folder
+Add a folder of your choice to the list
+Refresh
+Move
+Restore
+The operation log appears here.
+Version␣
+No email app was found on this computer.\nCopy the author's address to the clipboard so you can send the email yourself?
+Could not create the template file:\n
+Unexpected error:\n
+Administrator access is on
+All features are available.
+Standard user mode
+Administrator access is needed to clean system files and for some tools.
+Safe
+Caution
+Needs admin
+User temporary files
+The user's Temp folder; only files older than one day
+Windows temporary files
+C:\Windows\Temp; only files older than one day
+Downloaded Windows Update files
+Update packages that are already installed
+Delivery Optimization cache
+Windows update sharing cache
+Crash dumps and error reports
+Memory dumps, minidumps and WER reports
+Old Windows logs
+CBS and DISM logs older than 7 days
+Thumbnail cache
+thumbcache and iconcache; Windows rebuilds them
+Google Chrome cache
+Cache only; history, passwords and bookmarks are untouched
+Microsoft Edge cache
+Browser cache only
+Brave / Firefox cache
+App caches (VS Code, Cursor, Discord, Slack…)
+Caches and logs of Electron apps; settings and extensions stay
+CapCut cache
+Video editor cache; projects are untouched
+Graphics shader cache
+DirectX / NVIDIA / AMD shader cache
+Recycle Bin (all drives)
+Files you deleted yourself are removed permanently
+npm cache
+Packages are downloaded again on the next install
+Yarn cache
+pip cache
+Downloaded Python wheels
+uv cache
+uv Python package cache; downloaded again when needed
+Gradle cache
+Gradle dependencies and distributions; the next build is slower
+NuGet cache
+.NET packages; downloaded again on the next restore
+Android emulator snapshots
+Emulators stay but boot from scratch next time
+Incomplete IDM downloads
+Unfinished downloads are lost and must start over
+Nothing to remove
+␣files
+User
+All users
+All users (32-bit)
+Startup folder
+Common Startup folder
+Current size:␣
+The index is deleted and rebuilt automatically; search is slower for a few hours
+Rebuild the Windows Search index
+Flush the DNS cache
+Fixes slow or failing website loading
+Optimize / TRIM the system drive
+TRIM for SSDs, defragmentation for HDDs
+Clean up old Windows components (WinSxS)
+Removes old update versions; takes a few minutes
+Turn off Hibernate
+Deletes hiberfil.sys (several gigabytes)
+Show Restore Point storage
+Hidden space used by System Restore
+Limit Restore Point storage to 3%
+Old restore points are deleted and hidden space is freed
+Open Windows Disk Cleanup
+The built-in Windows tool for system files
+Visual effects settings
+For slow computers: Adjust for best performance
+Working…
+Not present
+Moved to␣␣
+On the main drive
+uv Python package cache
+Node.js package cache
+Yarn package cache
+pnpm store
+Dependency cache, daemon and wrapper
+Maven repository
+NuGet packages
+Cargo registry
+Downloaded Rust crates
+Android emulators (AVD)
+Emulator images and data
+Platforms, build-tools and system images
+Playwright browsers
+Chromium / Firefox / WebKit for testing
+.cache folder
+HuggingFace models and caches of other tools
+Downloaded language models
+Conda packages
+conda package cache
+IDM temporary folder
+Files being downloaded
+CapCut data
+CapCut cache and projects
+The source folder does not exist.
+This folder has already been moved.
+The target must be on a different drive.
+The target folder is not empty:␣␣
+The target drive must be NTFS.
+Not enough free space on the target drive.
+A previous unfinished move was found:␣␣
+The folder is in use. Close the programs that use it and try again.\n
+Copying to␣␣
+The copy did not finish (robocopy code␣
+Creating a junction at the old path…
+Deleting the old copy…
+Environment variable␣
+␣was set.
+Move of “
+” finished.
+This folder has not been moved.
+The junction target was not found.
+Not enough free space on the main drive to restore.
+Restoring to␣␣
+The restore did not finish (robocopy code␣
+Restore of “
+Could not create the junction:␣
+Scanning␣
+The scan failed:\n
+Scan cancelled.
+␣folders
+␣seconds
+Limited access ·␣
+[Files in this folder]
+Move this file to the Recycle Bin?\n\n
+Could not delete:\n
+Freeing memory…
+␣freed
+The change was not applied:\n
+This tool needs administrator access. Use the "Run as administrator" button in the sidebar.
+Another tool is still running; please wait a moment.
+» — run it now?\n
+Scanning…
+Checking…
+␣in␣
+␣categories will be deleted. This cannot be undone.
+\n\nSelected "Caution" items:\n
+\n\nContinue?
+Deleting…
+Deleting:␣
+␣files in use were skipped
+␣selected
+Total removable:␣
+Internal disk
+Removable
+Network
+Optical
+Drive
+Free:␣
+Total:␣
+Drive␣
+␣is almost full
+Only␣
+␣of free space left. Run a scan to find junk files.
+␣free
+% of␣
+␣is used.
+␣logical cores
+The target path is not valid.
+Move “{0}” ({1}) from\n{2}\nto\n{3}?\n\nBefore continuing, close the programs that use this folder.
+Restore “{0}” to its original path?\n{1}
+Error:␣
+The folder you want to move to another drive
+Moving this folder is not safe (system folder or profile root).
+Custom folder
+Duplicate files
+Compare with:
+The earlier scan that folder sizes are compared against
+Biggest changes
+Folders whose size changed the most since the earlier scan
+Change since earlier scan
+Automatic monitoring and alerts
+The app stays next to the clock and tells you when a drive runs low, free space drops suddenly, or a lot of junk files pile up.
+Background monitoring
+Start with Windows
+Warn when free space falls below:
+Check now
+Finds files whose content is identical byte for byte. At least one copy of each group is always kept, and deleted files go to the Recycle Bin.
+Choose folder…
+Minimum size:
+Find duplicates
+Skip system and program folders
+Windows, Program Files, ProgramData, AppData, node_modules and .git are not checked
+Auto-select (keep the oldest)
+Move selected to Recycle Bin
+Pick a drive or folder and start the search.
+Open DiskPilot
+Exit
+The app keeps running in the background and watches your drives. Right-click this icon to exit.
+: only␣
+␣of free space left
+Free space on drive␣
+␣dropped by␣
+␣in the last 24 hours
+␣of safe junk files can be cleaned up
+The Windows Search index takes up␣
+; rebuild it from the "Performance" page
+Before:␣
+Now:␣
+There is no earlier scan to compare with yet. From the next scan on, changes are shown here.
+No significant change since the selected scan.
+Everything looks fine; no warnings.
+The folder you want to search for duplicate files
+Searching…
+The search failed:\n
+Search cancelled.
+␣duplicate groups ·␣
+No duplicate files were found.
+␣identical files ×␣
+Can be freed:␣
+Listing files:␣
+Quick compare:␣
+Full content compare:␣
+␣files (
+) — move to the Recycle Bin?
+\n\nIn␣
+␣groups every copy was selected; the oldest copy is kept.
+␣files could not be deleted
+Project cleanup
+Installed programs
+Map
+Treemap: each rectangle's area is proportional to the folder's size; click to go inside
+Programs ordered by their real size on disk. "Uninstall" runs that program's own uninstaller.
+Uninstall
+Disk health
+Temperature
+Power-on time
+SSD life remaining
+Automatic cleanup of safe items:
+A Windows scheduled task is created that runs this app without a window at 13:00. If you move the app file, set this again.
+Off
+Every day
+Every week
+Every month
+Dependency and build folders of projects (node_modules, .venv, bin/obj, target, build…) that one install or build command recreates. Project code is not touched.
+Project untouched for:
+All
+One month
+Three months
+Six months
+Find projects
+Select all
+Delete selected folders
+Pick the drive or folder that holds your projects and start the search.
+Docker and WSL
+WSL and Docker virtual disks do not shrink when files are deleted; compacting gives the freed space back to Windows (needs admin).
+Show Docker usage
+Remove unused Docker images and cache
+Compact
+Healthy
+Warning
+Unhealthy
+Unknown
+␣hours
+Reading the list of programs…
+␣programs ·␣
+Run this program's uninstaller?\n\n
+The uninstaller could not be started:\n
+Last automatic run:␣
+The schedule could not be saved. Windows Task Scheduler may be disabled.
+The folder that holds your projects
+Changed today
+␣days untouched
+␣months untouched
+␣folders ·␣
+out of␣
+No cleanable folders were found in your projects.
+No project is that old; choose a shorter period.
+␣folders (
+) — delete permanently?\n\nThese folders are recreated by reinstalling dependencies or rebuilding, but they do not go to the Recycle Bin.
+␣folders could not be fully deleted
+Remove all images without a container, stopped containers and the Docker build cache?\n\nVolumes (databases and container data) are not touched. Removed images are downloaded again when needed.
+Compacting a virtual disk needs administrator access. Use the "Run as administrator" button in the sidebar.
+WSL and Docker Desktop are shut down for compacting, so running containers and open Linux terminals will close. Continue?\n\n
+Settings and log
+App appearance, how files are deleted, new versions and the list of things the app has done
+Appearance
+Dark or light theme
+Dark
+Light
+Reversible deletion
+Cleaned files go to the Recycle Bin. It is slower, and no space is freed until the bin is emptied.
+Updates
+Check for a new version
+Open the log file
+Clear the log
+Operation log
+Nothing has been recorded yet. Every deletion, move or tool you run is recorded here.
+Installed version:␣
+Automatic cleanup
+Duplicate file
+Project folder
+File deletion
+Tool
+Update checking is not configured yet; the app does not have a release page yet.
+The check could not be completed. Check your internet connection.
+A new version is available:␣
+Open the download page
+You have the latest version.
+Delete all operation log records?
