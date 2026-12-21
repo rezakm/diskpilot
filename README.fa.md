@@ -12,6 +12,7 @@
 <p align="center">
   <a href="README.md">English</a> · <b>فارسی</b> · <a href="README.es.md">Español</a> · <a href="README.tr.md">Türkçe</a>
 </p>
+<img width="1198" height="781" alt="image" src="https://github.com/user-attachments/assets/a6eaea88-3a0d-4d75-bfc9-1207691c9921" />
 
 ---
 
