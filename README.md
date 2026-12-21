@@ -12,6 +12,7 @@
 <p align="center">
   <b>English</b> · <a href="README.fa.md">فارسی</a> · <a href="README.es.md">Español</a> · <a href="README.tr.md">Türkçe</a>
 </p>
+<img width="1203" height="782" alt="DiskPilot dashboard" src="https://github.com/user-attachments/assets/de50e31e-126d-4732-b267-87c0d91aa81d" />
 
 ---
 
