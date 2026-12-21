@@ -12,6 +12,7 @@
 <p align="center">
   <a href="README.md">English</a> · <a href="README.fa.md">فارسی</a> · <b>Español</b> · <a href="README.tr.md">Türkçe</a>
 </p>
+<img width="1200" height="786" alt="Panel de DiskPilot en español" src="https://github.com/user-attachments/assets/4bbe34d9-f5d8-40a5-9e0d-abd3b90cb580" />
 
 ---
 
