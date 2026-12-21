@@ -12,6 +12,7 @@
 <p align="center">
   <a href="README.md">English</a> · <a href="README.fa.md">فارسی</a> · <a href="README.es.md">Español</a> · <b>Türkçe</b>
 </p>
+<img width="1201" height="777" alt="DiskPilot Türkçe pano ekran görüntüsü" src="https://github.com/user-attachments/assets/25585c7c-dd61-4111-9570-6c91b767b89b" />
 
 ---
 
